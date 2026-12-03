@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DAY ONE"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#fdf2f7"><meta name="robots" content="noindex, nofollow"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><title>DAY ONE</title>
+<style>
+:root{--bg:#ffffff;--sf:#fbf6f9;--ink:#211b1f;--mu:#6b6168;--ac:#c4407a;--acs:#fde7f1;--ln:#ece4e8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#000000;--sf:#161216;--ink:#f6f1f4;--mu:#a89da4;--ac:#f58fba;--acs:#2e1a25;--ln:#2b2429;color-scheme:dark}}
+:root[data-theme="light"]{--bg:#ffffff;--sf:#fbf6f9;--ink:#211b1f;--mu:#6b6168;--ac:#c4407a;--acs:#fde7f1;--ln:#ece4e8;color-scheme:light}:root[data-theme="dark"]{--bg:#000000;--sf:#161216;--ink:#f6f1f4;--mu:#a89da4;--ac:#f58fba;--acs:#2e1a25;--ln:#2b2429;color-scheme:dark}:root[data-theme="lavender"]{--bg:#f6f2fd;--sf:#fcfaff;--ink:#2f2a3f;--mu:#6f6785;--ac:#7b5ac8;--acs:#e9e1fa;--ln:#e4dcf3;color-scheme:light}:root[data-theme="blue"]{--bg:#f1f7fd;--sf:#fafcff;--ink:#1f2e3d;--mu:#5f7284;--ac:#2f6fb3;--acs:#dcebfa;--ln:#d9e6f3;color-scheme:light}:root[data-theme="burgundy"]{--bg:#2b0d18;--sf:#3a1422;--ink:#fbeaf0;--mu:#cfa3b3;--ac:#f0a3b8;--acs:#4d1a2c;--ln:#5a2335;color-scheme:dark}:root[data-theme="pink"]{--bg:#fdf2f7;--sf:#fffafd;--ink:#3b2c38;--mu:#7d6676;--ac:#b5497b;--acs:#f8dfeb;--ln:#f1d9e5;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
+h1{font-size:28px}h2{font-size:18px}
+main{max-width:720px;margin:0 auto;padding:20px 18px 150px}
+.mu{color:var(--mu)}.sm{font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:12px;padding:10px 2px;border-radius:10px;cursor:pointer}
+nav button.on{color:var(--ac);font-weight:600;background:var(--acs)}
+.brand{display:none}
+.fab{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ac);color:var(--bg);border:0;border-radius:999px;padding:11px 17px;min-height:44px;font:inherit;font-size:15px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer;z-index:6;transition:transform .2s,opacity .2s}.fab.hide{transform:translateY(90px);opacity:0;pointer-events:none}
+@media(min-width:860px){nav{top:0;right:auto;width:200px;flex-direction:column;border-top:0;border-right:1px solid var(--ln);padding:24px 12px;gap:4px}
+nav button{text-align:left;font-size:15px;padding:10px 14px;flex:0}.brand{display:block;font:600 18px Georgia,serif;letter-spacing:.08em;padding:0 14px 18px}
+main{margin-left:200px;margin-right:auto;max-width:none;padding:32px 40px 100px;width:calc(100% - 200px)}main>*{max-width:680px}
+.fab{bottom:28px}}
+section.blk{margin:26px 0}.lh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ln);padding-bottom:6px;margin-bottom:4px}
+.row{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--ln)}
+.row.dn .tx>div:first-child{text-decoration:line-through;color:var(--mu)}
+.tx{flex:1;cursor:pointer;min-width:0}
+.ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--ac);background:none;color:var(--bg);font-size:14px;cursor:pointer;flex:none;padding:0}
+.dn .ck{background:var(--ac)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--ac);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn.g{background:none;color:var(--ink);border:1px solid var(--ln)}
+.btn.d{background:none;color:#a33b3b;border:1px solid var(--ln)}
+.sug{border:1.5px dashed var(--ac);border-radius:14px;padding:4px 14px 10px;background:var(--acs)}.sug .lh{border-bottom-color:var(--ac)}.sug .row{border-bottom-color:var(--ln)}.tg{font-size:11px;border:1px solid currentColor;border-radius:999px;padding:1px 8px;white-space:nowrap}.tg.od{color:#c7403f}.na{border-color:var(--ac)}.na .ti{font:600 19px Georgia,serif;margin:6px 0}.ld input.hin,.bc input.hin{width:84px!important;display:inline-block!important;padding:6px 8px;min-height:0}.lnk{background:none;border:0;color:var(--ac);padding:8px 0;cursor:pointer;font-weight:600}
+.sb{border:1px solid var(--ln);background:none;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.chip{border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--acs);border-color:var(--ac);color:var(--ac);font-weight:600}
+input[type=text],input[type=date],input[type=number],input[type=search],select,textarea{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin:4px 0 12px}
+label{font-size:13px;color:var(--mu)}
+.bar{height:6px;background:var(--ln);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ac)}.bar.two{position:relative}.bar.two i{position:absolute;left:0;top:0}.bar.two i.lt{opacity:.35}.bar.two i.lt.ov{background:#c7403f;opacity:.6}:root[data-theme="burgundy"] .od,:root[data-theme="burgundy"] .tv.w,:root[data-theme="burgundy"] .tg.od{color:#ff9fa0}.gh{margin:16px 0 2px;font-size:15px}.bc .big{font:600 22px Georgia,serif}.row.wrap{flex-wrap:wrap}.row.wrap .ra{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;padding-left:42px}
+#modal{position:fixed;inset:0;background:rgba(60,28,48,.42);display:none;align-items:flex-end;justify-content:center;z-index:20}
+#modal.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
+@media(min-width:860px){#modal{align-items:center}.sheet{border-radius:18px}}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.big{font:600 64px Georgia,serif;text-align:center;margin:18px 0;letter-spacing:.03em}
+.c{text-align:center}
+details{border-bottom:1px solid var(--ln);padding:10px 0}summary{cursor:pointer;font-weight:600}
+.note{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:8px 0}
+.step{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln);cursor:pointer}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+nav .dm{display:none}nav .soon{opacity:.45;cursor:default}nav .soon small{font-size:11px}
+nav button{min-height:52px}.sb{min-height:40px;padding:8px 13px}.btn{min-height:46px}.ck{width:30px;height:30px}.row{padding:13px 0}
+input[type=text],input[type=date],input[type=number],input[type=search],select,textarea{padding:12px 14px}
+.mrow{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--ln);background:none;padding:15px 4px;font-size:17px;cursor:pointer;color:var(--ink);font-family:inherit}
+@media(min-width:860px){nav .dm{display:block}nav .mo{display:none}nav button{min-height:40px}}
+@media(min-width:1100px){.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;max-width:1040px}}
+input[type=tel],input[type=email]{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:4px 0 12px}
+a{color:var(--ac)}
+#toast{position:fixed;left:18px;right:18px;bottom:calc(132px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:520px;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:10px 12px 10px 16px;display:none;gap:10px;align-items:center;justify-content:space-between;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:14px}
+#toast.on{display:flex}#toast span:last-child{display:flex;align-items:center;gap:2px}#toast button{background:none;border:0;color:var(--ac);font-weight:600;padding:8px 8px;min-height:40px;cursor:pointer}
+input[type=file]{margin:4px 0 10px;max-width:100%;font-size:14px}
+@media(min-width:860px){#toast{bottom:90px;left:220px;right:auto;margin:0}}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}.tile{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px}.tv{font:600 21px Georgia,serif}.tv.w,.od{color:#c7403f}.tl{font-size:12px;color:var(--mu)}
+@media(min-width:860px){.tiles{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<nav id="nav"><div class="brand">DAY ONE</div></nav>
+<main id="main"></main>
+<button class="fab" data-a="qa" data-t="task">+ Quick add</button>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal"><div class="sheet" id="sheet"></div></div>
+<script>
+window.addEventListener('error',function(ev){var m=document.getElementById('main');if(!m||m.innerHTML.length>50)return;m.innerHTML='<h2>Something went wrong</h2><p class="mu">'+String(ev.message||'Unknown error').replace(/</g,'&lt;')+'</p><p><button class="btn" id="er1">Reload</button> <button class="btn g" id="er2">Erase saved data and reload</button></p>';document.getElementById('er1').onclick=function(){location.reload()};document.getElementById('er2').onclick=function(){var b=document.getElementById('er2');if(b.dataset.x!=='1'){b.dataset.x='1';b.textContent='Tap again to erase';return}try{var o=localStorage.getItem('dayone-v1');if(o)localStorage.setItem('dayone-v1-unreadable',o);localStorage.removeItem('dayone-v1')}catch(x){}location.reload()}});
+const K="dayone-v1";let S=null,STORE=true,RAW=null,LOADERR=null,SAVEFAIL=false,ERRT=false,STERR="",LASTD="",LASTR=0;
+try{localStorage.setItem("dayone-t","1");localStorage.removeItem("dayone-t")}catch(e){STORE=false;STERR=(e&&e.name)||"Error"}
+try{RAW=localStorage.getItem(K)}catch(e){STORE=false;RAW=null;STERR=STERR||(e&&e.name)||"Error"}
+if(RAW!==null){try{S=JSON.parse(RAW)}catch(e){S=null}}
+const $=s=>document.querySelector(s);
+const dk=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return dk(d)};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function seed0(){const t=dk();return{sample:true,sessions:[],day:{},tasks:[
+{id:uid(),title:`Draft this week’s content plan`,day:t,lane:"must",due:t,pri:"high",cat:"Work",est:45},
+{id:uid(),title:"Reply to client emails",day:t,lane:"must",pri:"med",cat:"Work",est:20},
+{id:uid(),title:"Pay internet bill",day:t,lane:"should",due:t,pri:"med",cat:"Money",est:10},
+{id:uid(),title:"30-minute walk",day:t,lane:"bonus",pri:"low",cat:"Health"},
+{id:uid(),title:"Plan next week’s posts",due:addDays(3),pri:"med",cat:"Work"},
+{id:uid(),title:"Book dentist appointment",pri:"low",cat:"Personal"},
+{id:uid(),title:"Tidy my desk",day:addDays(-1),lane:"should",pri:"low",cat:"Home"}],
+notes:[{id:uid(),text:"Idea: a short “behind the scenes” series for the weekend",pin:true,at:Date.now()},{id:uid(),text:"Ask about a new laptop budget",pin:false,at:Date.now()-9e5}]}}
+if(!S||typeof S!=='object'||!Array.isArray(S.tasks)){if(RAW!==null){LOADERR=RAW;try{if(!localStorage.getItem(K+"-unreadable"))localStorage.setItem(K+"-unreadable",RAW)}catch(e){}S={tasks:[],notes:[],sessions:[],day:{}}}else S=seed()}norm();
+function seed(){const s=seed0();s.tasks.forEach(t=>t.sm=1);s.notes.forEach(n=>n.sm=1);s.smDone=1;return s}
+function hasSample(){return S.tasks.some(function(t){return t.sm})||S.notes.some(function(n){return n.sm})}
+function save(){if(!S)return false;var j;try{norm();j=JSON.stringify(S)}catch(e){SAVEFAIL=true;toast("DAY ONE couldn\u2019t prepare your data for saving. Please back up now.",{sticky:true,err:true,act:"Back up",fn:openBackup});return false}
+try{localStorage.setItem(K,j);if(localStorage.getItem(K)!==j)throw new Error("verify");SAVEFAIL=false;STORE=true;if(ERRT)hideT();return true}catch(e){SAVEFAIL=true;toast("Your latest change couldn\u2019t be saved on this device. Storage may be full or blocked. Back up now so you don\u2019t lose it.",{sticky:true,err:true,act:"Back up",fn:openBackup});return false}}
+const find=id=>S.tasks.find(t=>t.id===id);
+let V="today",TV={f:"open",q:""},DQ="",F={mode:"focus",len:1500,left:1500,run:false,end:0,task:""},R={m:null,c:{}};
+F.away=null;
+(function(){var f=S.focus;if(!f||typeof f!=="object")return;var m=f.mode;if(m!=="focus"&&m!=="short"&&m!=="long")return;var len=Number(f.len),left=Number(f.left),end=Number(f.end),now=Date.now();if(!(len>=60&&len<=10800)||!(left>=0&&left<=len))return;
+F.mode=m;F.len=len;F.left=left;F.task=typeof f.task==="string"?f.task:"";
+if(f.run===true&&end>0&&end<=now+len*1000+5000){if(end<=now-5000){if(m==="focus"){F.away={mode:m,len:len,end:end,task:F.task}}F.run=false;F.left=len}else{F.end=end;F.run=true;F.left=Math.max(0,Math.round((end-now)/1000))}}})();
+const NAV=[["today","Today"],["tasks","Tasks"],["work","Work"],["money","Money"],["goals","Goals"],["focus","Focus"],["dump","Brain Dump"],["reset","Reset"]];
+const MAX={must:3,should:2};const PL={waiting:"Waiting on",postponed:"Postponed",return:"Return to"};const SOON=["Calendar"];
+function autolane(day,skip){const n=l=>S.tasks.filter(t=>t.day===day&&t.lane===l&&t.id!==skip).length;return n("must")<3?"must":n("should")<2?"should":"bonus"}
+function plan(id,lane,day){const t=find(id);if(!t)return;day=day||dk();t.day=day;t.lane=lane||autolane(day,id);save();render()}
+const fmtD=s=>{if(!s)return"";if(s===dk())return"Today";if(s===addDays(1))return"Tomorrow";return new Date(s+"T00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"})};
+const meta=t=>[t.client?cn(t.client):"",t.due?"Due "+fmtD(t.due):"",t.pri==="high"?"High priority":"",t.cat||"",t.est?t.est+" min":"",t.wip&&!t.done?"In progress":"",t.goal?"\u2192 "+gn(t.goal):"",t.pend&&!t.done?PL[t.pend]+(t.pnote?": "+t.pnote:""):""].filter(Boolean).join(" · ");
+const row=(t,x="",c="")=>`<div class="row ${t.done?"dn":""} ${c}"><button class="ck" data-a="tog" data-id="${t.id}" aria-label="${t.done?"Mark not done":"Mark done"}">${t.done?"✓":""}</button><div class="tx" data-a="edit" data-id="${t.id}"><div>${esc(t.title)}</div><div class="mu sm">${esc(meta(t))}</div></div>${x}</div>`;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+
+/* ===== Phase 3: Today as the external brain ===== */
+const NAM={more:false,soon:false},NA={open:false,i:0};
+function hrs(){return typeof S.hrs==="number"&&S.hrs>=1&&S.hrs<=16?S.hrs:6}
+function fmtMin(m){m=Math.round(m);if(m<60)return m+" min";var h=Math.floor(m/60),r=m%60;return h+" h"+(r?" "+r+" min":"")}
+function estOf(t){var e=t.est;if(typeof e==="string"&&/^\s*\d+(\.\d+)?\s*$/.test(e))e=parseFloat(e);return typeof e==="number"&&isFinite(e)&&e>0?e:0}
+function dd(a,b){return Math.round((new Date(a+"T00:00")-new Date(b+"T00:00"))/864e5)}
+function dw(n){return n===1?"1 day":n+" days"}
+function attention(){
+var tk=dk(),tm=addDays(1),d3=addDays(3),now=[],soon=[],live=function(id){return S.clients.some(function(c){return c.id===id&&!c.arch})},PW={high:20,med:10,low:0};
+function put(i,isNow){(isNow?now:soon).push(i)}
+S.tasks.forEach(function(t){if(t.done)return;if(t.day===tk&&t.lane)return;if(t.day&&t.day>tk)return;
+var due=typeof t.due==="string"&&t.due?t.due:null,pw=PW[t.pri||"med"]||0,late=due&&due<tk,today=due===tk,n=late?dd(tk,due):0;
+if(t.day&&t.day<tk&&!(due&&due<=tk))return;
+if(t.pend==="waiting"||t.pend==="postponed"){
+ if(due&&due<=tk)put({k:"task",id:t.id,t:t,score:55+pw+Math.min(n,30),why:(t.pend==="waiting"?"Waiting on":"Postponed")+(t.pnote?": "+t.pnote:"")+" · "+(late?"due "+dw(n)+" ago":"due today"),od:!!late,pend:1},true);
+ else put({k:"task",id:t.id,t:t,score:10+pw,why:(t.pend==="waiting"?"Waiting on":"Postponed")+(t.pnote?": "+t.pnote:"")+(due?" · due "+fmtD(due):""),od:false,pend:1},false);return}
+if(t.pend==="return"){put({k:"task",id:t.id,t:t,score:60+pw+Math.min(n,30),why:"Return to"+(t.pnote?": "+t.pnote:"")+(late?" · overdue by "+dw(n):today?" · due today":""),od:!!late,pend:1},true);return}
+if(late)put({k:"task",id:t.id,t:t,score:100+pw+Math.min(n,30),why:"Overdue by "+dw(n),od:true},true);
+else if(today)put({k:"task",id:t.id,t:t,score:80+pw,why:"Due today, not planned yet",od:false},true);
+else if(due&&due<=d3)put({k:"task",id:t.id,t:t,score:40+pw,why:"Due "+fmtD(due),od:false},false)});
+S.fups.forEach(function(f){if(f.done||!f.date||!live(f.client))return;var n=dd(tk,f.date),who=cn(f.client)+(f.who?" · "+f.who:"");
+if(f.date<tk)put({k:"fup",id:f.id,f:f,title:f.text,sub:who,score:90+Math.min(n,30),why:"Follow-up overdue by "+dw(n),od:true},true);
+else if(f.date===tk)put({k:"fup",id:f.id,f:f,title:f.text,sub:who,score:70,why:"Follow up today",od:false},true);
+else if(f.date===tm)put({k:"fup",id:f.id,f:f,title:f.text,sub:who,score:35,why:"Follow-up tomorrow",od:false},false)});
+S.pays.forEach(function(p){if(!live(p.client)||payst(p)==="Paid")return;var out=p.exp-(p.rec||0),nm=cn(p.client);
+if(p.sendBy&&!p.sent){if(p.sendBy<=tk)put({k:"pay",id:p.id,title:"Send invoice: "+(p.note||kes(p.exp)),sub:nm,score:85,why:p.sendBy<tk?"Should have gone out "+fmtD(p.sendBy):"Send by today",od:p.sendBy<tk},true);else if(p.sendBy<=tm)put({k:"pay",id:p.id,title:"Send invoice: "+(p.note||kes(p.exp)),sub:nm,score:40,why:"Send by "+fmtD(p.sendBy),od:false},false)}
+if(p.due){var n=dd(tk,p.due),ti=nm+" · "+kes(out)+(p.note?" · "+p.note:"");
+ if(p.due<tk)put({k:"pay",id:p.id,title:ti,sub:"",score:95+Math.min(n,30),why:"Payment overdue by "+dw(n),od:true},true);
+ else if(p.due===tk)put({k:"pay",id:p.id,title:ti,sub:"",score:75,why:"Payment due today",od:false},true);
+ else if(p.due<=d3)put({k:"pay",id:p.id,title:ti,sub:"",score:45,why:"Payment due "+fmtD(p.due),od:false},false)}});
+var cmp=function(a,b){return b.score-a.score||String(a.title||a.t&&a.t.title).localeCompare(String(b.title||b.t&&b.t.title))};
+now.sort(cmp);soon.sort(cmp);return{now:now,soon:soon}}
+function attnRow(i){var why=`<div class="sm ${i.od?"od":"mu"}">${esc(i.why)}</div>`;
+if(i.k==="task"){var m=[i.t.client?cn(i.t.client):"",i.t.pri==="high"?"High priority":"",estOf(i.t)?estOf(i.t)+" min":""].filter(Boolean).join(" · ");
+return `<div class="row"><button class="ck" data-a="tog" data-id="${i.id}" aria-label="Mark done"></button><div class="tx" data-a="edit" data-id="${i.id}"><div>${esc(i.t.title)}</div>${why}${m?`<div class="mu sm">${esc(m)}</div>`:""}</div><button class="sb" data-a="plan" data-id="${i.id}">Add to plan</button></div>`}
+if(i.k==="fup")return `<div class="row"><button class="ck" data-a="fut" data-id="${i.id}" aria-label="Mark follow-up done"></button><div class="tx" data-a="tcl" data-id="${i.f.client}" data-t="followups"><div>${esc(i.title)}</div>${why}<div class="mu sm">${esc(i.sub)}</div></div></div>`;
+return `<div class="row"><span style="width:30px;flex:none" aria-hidden="true"></span><div class="tx" data-a="mgo"><div>${esc(i.title)}</div>${why}${i.sub?`<div class="mu sm">${esc(i.sub)}</div>`:""}</div></div>`}
+function attnHTML(A){
+if(!A.now.length&&!A.soon.length)return `<p class="note sm">Nothing urgent is waiting. Your plan is the whole picture today.</p>`;
+var vis=NAM.more?A.now:A.now.slice(0,5),hid=A.now.length-vis.length;
+return `<section class="blk sug"><div class="lh"><h2>Needs attention</h2><span class="mu sm">${A.now.length}</span></div><p class="mu sm">Suggested for you. These are not in your plan until you add them.</p>
+${vis.map(attnRow).join("")||`<p class="mu sm">Nothing due now.</p>`}${hid>0?`<button class="lnk" data-a="nmore">Show ${hid} more</button>`:NAM.more&&A.now.length>5?`<button class="lnk" data-a="nmore">Show fewer</button>`:""}
+${A.soon.length?`<div><button class="lnk" data-a="nsoon">${NAM.soon?"Hide":"Coming up"} (${A.soon.length})</button>${NAM.soon?`<p class="mu sm" style="margin:0">Not urgent yet. Less likely to need you today.</p>${A.soon.map(attnRow).join("")}`:""}</div>`:""}</section>`}
+function tag(t){if(t.done||!t.due)return"";return t.due<dk()?`<span class="tg od">Overdue</span>`:t.due===dk()?`<span class="tg">Due today</span>`:""}
+function loadHTML(A){var tk=dk(),P=S.tasks.filter(function(t){return t.day===tk&&t.lane});if(!P.length)return"";
+var av=hrs()*60,tot=0,dn=0,left=0,noE=0,nUn=0;
+P.forEach(function(t){var e=estOf(t);tot+=e;if(t.done)dn+=e;else{nUn++;left+=e;if(!e)noE++}});
+var over=tot>av,allDone=nUn===0,extra=A.now.filter(function(i){return i.k==="task"}).reduce(function(a,i){return a+estOf(i.t)},0);
+return `<section class="blk ld"><div class="lh"><h2>Day load</h2><span class="mu sm">${tot?fmtMin(tot)+" planned of "+fmtMin(av):"No estimates yet"}</span></div>
+${tot?`<div class="bar two" aria-hidden="true"><i class="lt${over?" ov":""}" style="width:${Math.min(100,Math.round(tot/av*100))}%"></i><i style="width:${Math.min(100,Math.round(dn/av*100))}%"></i></div>`:""}
+${allDone?`<p class="sm"><b>Day complete.</b> All ${P.length} planned ${P.length===1?"task is":"tasks are"} done${tot?" (about "+fmtMin(tot)+" of planned work)":""}.</p>`:`${dn?`<p class="sm mu">${fmtMin(dn)} done · ${left?fmtMin(left):"nothing timed"} still to do.</p>`:""}${over?`<p class="sm od"><b>Heavy day.</b> Your plan is about ${fmtMin(tot-av)} over the ${hrs()} h you set aside. Consider moving something to tomorrow.</p>`:tot?`<p class="sm mu">${av-tot<1?"Your plan fills your "+hrs()+" h exactly.":"About "+fmtMin(av-tot)+" of your "+hrs()+" h is still unplanned."}</p>`:""}`}
+${!allDone&&noE?`<p class="sm mu">${noE} ${noE===1?"task still to do has":"tasks still to do have"} no time estimate, so ${noE===1?"it isn’t":"they aren’t"} counted.</p>`:""}
+${!allDone&&extra?`<p class="sm mu">Adding the suggested tasks above would add ${fmtMin(extra)}${tot+extra>av?" and push you over":""}.</p>`:""}
+<p class="sm mu" style="margin-bottom:0">Available hours today: <input type="number" min="1" max="16" step="0.5" value="${hrs()}" data-f="hrs" class="hin" aria-label="Available working hours"> h</p></section>`}
+function nextCands(){var tk=dk(),d3=addDays(3),L=[];S.tasks.forEach(function(t){if(t.done||t.pend==="waiting"||t.pend==="postponed")return;var due=t.due||null,why=[],sc=0;
+if(due&&due<tk){var n=dd(tk,due);sc+=120+Math.min(n,30);why.push("Overdue by "+dw(n))}else if(due===tk){sc+=80;why.push("Due today")}else if(due&&due<=d3){sc+=40;why.push("Due "+fmtD(due))}
+if(t.day===tk&&t.lane){sc+=25;why.push(t.lane==="must"?"In your Must do":t.lane==="should"?"In your Should do":"In today’s plan");if(t.lane==="must")sc+=20;if(t.lane==="should")sc+=8}
+if(t.pri==="high"){sc+=20;why.push("High priority")}else if((t.pri||"med")==="med")sc+=10;
+if(t.wip){sc+=10;why.push("Already in progress")}
+if(!why.length&&sc<15)return;
+if(estOf(t)){sc-=Math.min(estOf(t),120)/100;why.push("About "+fmtMin(estOf(t)))}
+L.push({t:t,score:sc,why:why})});
+L.sort(function(a,b){return b.score-a.score||String(a.t.title).localeCompare(String(b.t.title))});return L}
+function nextHTML(){if(!NA.open)return `<p class="sm" style="margin:10px 0 0"><button class="lnk" data-a="nao">Feeling overwhelmed? Show me just one thing</button></p>`;
+var c=nextCands();if(!c.length)return `<section class="note na"><b>Just one thing</b><p class="sm mu">Nothing is urgent or planned, so there is nothing to push you toward. Add a task, or enjoy the space.</p><div class="acts"><button class="btn g" data-a="nax">Close</button></div></section>`;
+var x=c[NA.i%c.length];
+return `<section class="note na"><div class="sm mu">Just one thing</div><div class="ti">${esc(x.t.title)}</div><p class="sm mu" style="margin:0 0 10px">${esc(x.why.join(" · "))}</p><div class="acts"><button class="btn" data-a="nas" data-id="${x.t.id}">Start</button>${c.length>1?`<button class="btn g" data-a="nan">Show another</button>`:""}<button class="btn g" data-a="nax">Close</button></div><p class="sm mu" style="margin:8px 0 0">Your call. ${NA.i%c.length+1} of ${c.length} suggestions.</p></section>`}
+
+function vToday(){
+const tk=dk(),h=new Date().getHours(),g=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
+const msgs=[`You don’t need to fix your whole life today. Just begin.`,"Small steps still count.","One thing at a time is plenty.","Low energy? Pick just one and let that be enough.","Whatever you do today is enough to build on."];
+const all=S.tasks.filter(t=>t.day===tk&&t.lane),done=all.filter(t=>t.done).length;
+const AT=attention(),surf={};AT.now.forEach(function(i){if(i.k==="task")surf[i.id]=1});const car=S.tasks.filter(t=>!t.done&&t.day&&t.day<tk&&!surf[t.id]);
+const D=S.day[tk]||{},bd=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/864e5):null,bkn=!S.sample&&(S.tasks.length||S.clients.length)&&(bd===null||bd>=7)?`<p class="note sm">${bd===null?"You haven’t backed up yet.":"Your last backup was "+bd+" days ago."} <button class="lnk" data-a="bk" style="padding:0">Back up now</button></p>`:"";
+const lane=(k,label)=>{const L=all.filter(t=>t.lane===k),m=MAX[k];return `<section class="blk"><div class="lh"><h2>${label}</h2><span class="mu sm">${m?L.length+" of "+m:L.length}</span></div>${L.map(t=>row(t,tag(t))).join("")||`<p class="mu sm">Nothing here yet.</p>`}${!m||L.length<m?`<button class="lnk" data-a="pick" data-l="${k}">+ Add a task</button>`:""}</section>`};
+const ta=(k,q)=>`<label>${q}</label><textarea rows="2" data-f="day" data-k="${k}">${esc(D[k])}</textarea>`;
+return `<p class="mu" style="margin:0">${new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})}</p><h1>${g}</h1><p class="mu">${msgs[Math.floor(Date.now()/864e5)%msgs.length]}</p>
+${all.length?`<div class="bar"><i style="width:${Math.round(done/all.length*100)}%"></i></div><p class="sm mu">${done} of ${all.length} planned things done. ${done?"That counts.":"Whenever you’re ready."}</p>`:""}
+${F.run?`<p class="note sm">Focus session running · <b class="tmv">${fmt(F.left)}</b> <a href="#" data-a="nav" data-v="focus">open</a></p>`:""}
+${warnBanner()}${bkn}${budNote()}${nextHTML()}${attnHTML(AT)}${loadHTML(AT)}${dailyGoals()}<div class="cols"><div>${lane("must","Must do")}${lane("should","Should do")}${lane("bonus","Bonus")}
+${car.length?`<section class="blk"><div class="lh"><h2>From earlier</h2></div><p class="mu sm">No pressure. Pick what still matters and let the rest go.</p>${car.map(t=>row(t,`<div class="ra"><button class="sb" data-a="plan" data-id="${t.id}">Today</button><button class="sb" data-a="tmr" data-id="${t.id}">Tomorrow</button><button class="sb" data-a="park" data-id="${t.id}">Park</button><button class="sb" data-a="let" data-id="${t.id}">Let go</button></div>`,"wrap")).join("")}</section>`:""}
+</div><div><section class="blk"><div class="lh"><h2>Notes</h2></div>${ta("note",`What I need to remember, how I’m feeling`)}
+<details><summary>Evening reflection</summary>${ta("did","What did I accomplish?")}${ta("not","What didn’t get done?")}${ta("dist","What distracted me?")}${ta("carry","What’s worth carrying into tomorrow?")}${ta("grat","What am I grateful for?")}</details></section>
+</div></div><p class="sm"><button class="lnk" data-a="bk">Backup &amp; restore</button> <button class="lnk" data-a="app">Appearance</button> ${hasSample()?`<button class="lnk" data-a="fresh">Clear sample data &amp; start fresh</button>`:""}</p>`}
+
+function vTasks(){const chips=[["open","Open"],["pend","Pending"],["nodate","No date"],["up","Upcoming"],["over","Overdue"],["done","Done"]];
+return `<h1>Tasks</h1><input type="search" id="tq" placeholder="Search tasks" value="${esc(TV.q)}" aria-label="Search tasks" style="margin-top:14px"><div class="chips">${chips.map(c=>`<button class="chip ${TV.f===c[0]?"on":""}" data-a="filt" data-f="${c[0]}">${c[1]}</button>`).join("")}</div><div id="tl"></div>`}
+function drawTasks(){const tk=dk(),q=TV.q.toLowerCase();
+const F2={open:t=>!t.done&&!t.pend,pend:t=>!t.done&&t.pend,nodate:t=>!t.done&&!t.due&&!t.day,up:t=>!t.done&&t.due>tk,over:t=>!t.done&&t.due&&t.due<tk,done:t=>t.done}[TV.f];
+const L=S.tasks.filter(F2).filter(t=>!q||(t.title+" "+(t.notes||"")+" "+(t.cat||"")).toLowerCase().includes(q)).sort((a,b)=>(a.due||"9")<(b.due||"9")?-1:1);
+$("#tl").innerHTML=L.map(t=>row(t,(t.pend&&!t.done?`<button class="sb" data-a="res" data-id="${t.id}">Resume</button>`:"")+(!t.done&&t.day!==tk?`<button class="sb" data-a="plan" data-id="${t.id}">+ Today</button>`:""))).join("")||`<p class="mu">Nothing here. Tap “Quick add” to capture a task, then organise it later.</p>`}
+
+function vFocus(){const tk=dk(),ss=S.sessions.filter(s=>s.date===tk),mins=ss.reduce((a,s)=>a+s.mins,0),tot=S.sessions.reduce((a,s)=>a+s.mins,0);
+const M=[["focus","Focus 25"],["short","Short break 5"],["long","Long break 15"]];
+return `<h1>Focus</h1>${awayNote()}<div class="chips" style="margin-top:12px">${M.map(m=>`<button class="chip ${F.mode===m[0]?"on":""}" data-a="fm" data-m="${m[0]}">${m[1]}</button>`).join("")}</div>
+<div class="big tmv">${fmt(F.left)}</div><div class="acts" style="justify-content:center"><button class="btn" data-a="fs">${F.run?"Pause":F.left<F.len?"Resume":"Start"}</button><button class="btn g" data-a="fr">Reset</button></div>
+<div style="margin-top:22px"><label>Working on</label><select data-f="ftask"><option value="">No task linked</option>${S.tasks.filter(t=>!t.done).map(t=>`<option value="${t.id}" ${F.task===t.id?"selected":""}>${esc(t.title)}</option>`).join("")}</select>
+<label>Custom focus length (minutes)</label><div class="acts"><input type="number" id="cm" min="1" max="180" value="25" style="width:100px;margin:0"><button class="btn g" data-a="fc">Set</button></div></div>
+<p class="mu">Today: ${ss.length} session${ss.length===1?"":"s"}, ${Math.round(mins)} min · All time: ${Math.round(tot)} min</p>`}
+
+function vDump(){return `<h1>Brain Dump</h1><p class="mu">Write it down now. Decide where it goes later.</p><textarea id="bd" rows="3" placeholder="What’s on your mind?"></textarea><button class="btn" data-a="dadd">Capture</button><input type="search" id="dq" placeholder="Search notes" aria-label="Search notes" style="margin-top:18px" value="${esc(DQ)}"><div id="dl"></div>
+<p class="sm mu">Stored on this device only, not encrypted. A PIN lock isn’t built yet.</p>`}
+function drawDump(){const q=DQ.toLowerCase(),L=S.notes.filter(n=>!q||n.text.toLowerCase().includes(q)).sort((a,b)=>(b.pin-a.pin)||b.at-a.at);
+$("#dl").innerHTML=L.map(n=>`<div class="note">${n.pin?`<span class="sm mu">Pinned</span><br>`:""}${esc(n.text)}<div class="acts"><button class="sb" data-a="dp" data-id="${n.id}">${n.pin?"Unpin":"Pin"}</button><button class="sb" data-a="d2t" data-id="${n.id}">Make a task</button><button class="sb" data-a="dd" data-id="${n.id}">Delete</button></div></div>`).join("")||`<p class="mu">No notes yet.</p>`}
+
+const RS={five:["Drink a glass of water","Open the curtains","Clear one small surface","Take five slow breaths"],fifteen:["Tidy your immediate space","Wash a few dishes","Wash your face or take a shower","Check what is actually urgent"]};
+function vReset(){
+if(!R.m)return `<h1>Reset</h1><p class="mu">Feeling behind or overwhelmed? That’s okay. Pick a size and we’ll go gently, one step at a time.</p><div class="acts" style="flex-direction:column;align-items:stretch;margin-top:18px"><button class="btn" data-a="rs" data-m="five">5-minute reset</button><button class="btn g" data-a="rs" data-m="fifteen">15-minute reset</button></div>`;
+const st=RS[R.m],open=S.tasks.filter(t=>!t.done).slice(0,5);
+return `<h1>${R.m==="five"?"5-minute":"15-minute"} reset</h1><p class="mu">Tap each step when you’ve done it. Skipping is fine.</p>${st.map((s,i)=>`<div class="step" data-a="rc" data-i="${i}"><span class="ck" style="display:inline-flex;align-items:center;justify-content:center;${R.c[R.m+i]?"background:var(--ac)":""}">${R.c[R.m+i]?"✓":""}</span>${s}</div>`).join("")}
+<h2 style="margin-top:24px">Choose one next action</h2><p class="mu sm">Just one. It becomes your Must do today.</p>${open.map(t=>`<div class="row"><div class="tx">${esc(t.title)}</div><button class="sb" data-a="rn" data-id="${t.id}">This one</button></div>`).join("")||`<p class="mu">No open tasks. Resting is a fine next action.</p>`}
+<p><button class="lnk" data-a="rs" data-m="">Back</button></p>`}
+
+const WS={c:null,tab:"overview",q:"",f:"Active"};
+function norm(){['tasks','notes','sessions','events','clients','fups','pays','cnotes','links','items','msgs','act','txs','pots','goals'].forEach(function(k){if(!Array.isArray(S[k]))S[k]=[]});if(!S.day||typeof S.day!=='object')S.day={};S.items.forEach(function(i){if(i.status==='pending')i.status='sent'});if(S.focus&&typeof S.focus!=='object')S.focus=null;if(S.sample&&!S.smDone){var sd=seed0();S.tasks.forEach(function(t){var m=sd.tasks.find(function(x){return x.title===t.title&&x.pri===t.pri&&(x.cat||'')===(t.cat||'')&&(x.est||null)===(t.est||null)});if(m&&!t.client&&!t.goal&&!t.pend&&!t.notes)t.sm=1});S.notes.forEach(function(n){if(sd.notes.some(function(x){return x.text===n.text}))n.sm=1});S.smDone=1}if(S.sample&&S.smDone&&!hasSample())S.sample=false;S.v=5}
+const cn=id=>(S.clients.find(c=>c.id===id)||{}).name||"";
+const kes=n=>"KES "+Math.round(n).toLocaleString();
+const payst=p=>p.exp>0&&(p.rec||0)>=p.exp?"Paid":(p.due&&p.due<dk()?"Overdue":(p.rec>0?"Partial":"Unpaid"));
+function vWork(){const c=S.clients.find(c=>c.id===WS.c);return c?vClient(c):vWorkHome()}
+function vWorkHome(){const cs=S.clients.filter(c=>!c.arch),n=s=>cs.filter(c=>c.status===s).length,tk=dk(),live=id=>S.clients.some(c=>c.id===id&&!c.arch);
+const fee=cs.filter(c=>c.status==="Active").reduce((a,c)=>a+(c.fee||0),0),ot=S.tasks.filter(t=>t.client&&!t.done&&live(t.client));
+const lp=S.pays.filter(p=>live(p.client)),out=lp.reduce((a,p)=>a+(payst(p)==="Paid"?0:p.exp-(p.rec||0)),0),got=lp.reduce((a,p)=>a+(p.rec||0),0);
+const ap=S.items.filter(i=>i.status==="sent"&&live(i.client)).length,od=ot.filter(t=>t.due&&t.due<tk).length;
+const fa=S.fups.filter(f=>!f.done&&live(f.client)).sort((a,b)=>(a.date||"9")<(b.date||"9")?-1:1),fd=fa.filter(f=>f.date&&f.date<=tk).length;
+const ct=ot.filter(t=>t.due).sort((a,b)=>a.due<b.due?-1:1).slice(0,5),tile=(v,l,w)=>`<div class="tile"><div class="tv${w?" w":""}">${v}</div><div class="tl">${l}</div></div>`;
+return `<h1>Work</h1><p class="mu">Your private client hub. Only you can see it. ${n("Paused")} paused \u00b7 ${n("Completed")} completed</p><div class="tiles">${tile(n("Active"),"Active clients")}${tile(kes(fee),"Monthly income")}${tile(kes(out),"Outstanding",out)}${tile(kes(got),"Received")}${tile(ot.filter(t=>t.due===tk).length,"Tasks due today")}${tile(od,"Overdue tasks",od)}${tile(S.tasks.filter(t=>t.pend&&!t.done).length,"Pending work")}${tile(fd,"Follow-ups due",fd)}</div>${fa.length||ct.length?`<section class="blk"><div class="lh"><h2>Needs attention</h2></div>${fa.slice(0,5).map(f=>`<div class="row"><div class="tx" data-a="wopen" data-id="${f.client}" data-t="followups"><div>${f.who?esc(f.who)+" \u2014 ":""}${esc(f.text)}</div><div class="mu sm${f.date&&f.date<tk?" od":""}">${esc(cn(f.client))}${f.date?" \u00b7 "+(f.date<tk?"overdue, ":"")+fmtD(f.date):""}</div></div></div>`).join("")}${ct.map(t=>`<div class="row"><div class="tx" data-a="wopen" data-id="${t.client}" data-t="tasks"><div>${esc(t.title)}</div><div class="mu sm${t.due<tk?" od":""}">${esc(cn(t.client))} \u00b7 due ${fmtD(t.due)}</div></div></div>`).join("")}</section>`:""}<section class="blk"><div class="lh"><h2>Clients</h2><button class="lnk" data-a="cnew" style="padding:0">+ Add client</button></div><input type="search" id="wq" placeholder="Search clients" aria-label="Search clients" value="${esc(WS.q)}"><div class="chips">${["Active","Paused","Completed","Archived"].map(s=>`<button class="chip ${WS.f===s?"on":""}" data-a="wf" data-f="${s}">${s}</button>`).join("")}</div><div id="wl"></div></section>`}
+function cwork(cid){var o={todo:[],prog:[],pend:[],done:[],all:0},srt=function(a,b){var x=a.due||"9",y=b.due||"9";return x<y?-1:x>y?1:0};
+S.tasks.forEach(function(t){if(t.client!==cid)return;o.all++;if(t.done)o.done.push(t);else if(t.pend)o.pend.push(t);else if(t.wip)o.prog.push(t);else o.todo.push(t)});
+o.todo.sort(srt);o.prog.sort(srt);o.pend.sort(srt);o.done.sort(function(a,b){return(b.doneAt||0)-(a.doneAt||0)});return o}
+function cgroups(W,btn,full){var G=[["In progress",W.prog],["To do",W.todo],["Pending",W.pend],["Done",full||WS.dn?W.done:W.done.slice(0,5)]],h="";
+G.forEach(function(g){if(!g[1].length)return;h+='<h3 class="gh">'+g[0]+' <span class="mu sm">'+(g[0]==="Done"?W.done.length:g[1].length)+'</span></h3>'+g[1].map(function(t){return row(t,tag(t)+btn(t))}).join("")});
+if(!full&&W.done.length>5)h+='<button class="lnk" data-a="cdn">'+(WS.dn?"Show fewer done":"Show all "+W.done.length+" done")+"</button>";return h}
+function cwBlock(W){var d=W.done.length,left=W.prog.length+W.todo.length;
+if(!W.all)return '<h2 style="margin-top:20px">Work status</h2><p class="mu sm">No tasks for this client yet. <button class="lnk" data-a="wtab" data-t="tasks" style="padding:0">Add the first one</button></p>';
+return '<h2 style="margin-top:20px">Work status</h2><p class="sm mu" style="margin:2px 0 0">'+d+' of '+W.all+' done · '+left+' still to do · '+W.pend.length+' pending</p><div class="bar"><i style="width:'+Math.round(d/W.all*100)+'%"></i></div>'+(left||W.pend.length?"":'<p class="sm">Nothing left to do for this client.</p>')+cgroups(W,function(){return""},false)+'<button class="lnk" data-a="wtab" data-t="tasks">Open all tasks</button>'}
+function cLine(c){var W=cwork(c.id),tk=dk();if(!W.all)return"No tasks yet";var od=W.todo.concat(W.prog).filter(function(t){return t.due&&t.due<tk}).length;
+return (W.todo.length+W.prog.length)+" to do · "+W.pend.length+" pending · "+W.done.length+" done"+(od?' · <span class="od">'+od+' overdue</span>':"")}
+function drawWork(){const q=WS.q.toLowerCase(),L=S.clients.filter(c=>(WS.f==="Archived"?c.arch:!c.arch&&c.status===WS.f)&&(!q||c.name.toLowerCase().includes(q)));
+$("#wl").innerHTML=L.map(c=>`<div class="row"><div class="tx" data-a="wopen" data-id="${c.id}"><div>${esc(c.name)}</div><div class="mu sm">${c.status}${c.fee?" · "+kes(c.fee)+"/mo":""}</div><div class="sm">${cLine(c)}</div></div></div>`).join("")||`<p class="mu">${S.clients.length?"No clients here.":"No clients yet. Add your first client to start tracking their tasks, follow-ups and payments."}</p>`}
+function clientForm(c){c=c||{};const i=(n,l,t,x)=>`<label>${l}</label><input type="${t||"text"}" name="${n}" value="${esc(c[n])}" ${x||""}>`;
+return `<h3>${c.id?"Edit client":"New client"}</h3><form data-f="client" data-id="${c.id||""}" style="margin-top:14px">${i("name","Client or business name","text","required")}${i("contact","Contact person")}${i("phone","Phone","tel")}${i("email","Email","email")}${i("fee","Monthly fee (KES)","number","min=0")}${i("start","Start date","date")}${i("proj","Current project")}${i("deadline","Project deadline","date")}<label>Status</label><select name="status">${["Active","Paused","Completed"].map(s=>`<option ${(c.status||"Active")===s?"selected":""}>${s}</option>`).join("")}</select>${i("site","Website or main link")}<label>Notes</label><textarea name="notes" rows="2">${esc(c.notes)}</textarea><div class="acts"><button class="btn" type="submit">Save</button><button class="btn g" type="button" data-a="close">Cancel</button></div></form>`}
+const IS={draft:"Draft",sent:"Sent for review",approved:"Approved",changes:"Changes requested"},KN={note:"Note",idea:"Campaign idea",strategy:"Strategy",meeting:"Meeting notes",reminder:"Reminder"},CATS=["Reels","Graphics","Captions","Ads","Shoots","Strategy","Other"];
+function act(id,t){S.act.unshift({id:uid(),client:id,text:t,at:Date.now()});S.act=S.act.slice(0,300)}
+function chgForm(id){return '<h3>What should change?</h3><form data-f="ichg" data-id="'+id+'" style="margin-top:12px"><textarea name="note" rows="3" required autofocus aria-label="Requested changes"></textarea><div class="acts"><button class="btn" type="submit">Save</button><button class="btn g" type="button" data-a="close">Cancel</button></div></form>'}
+function vClient(c){const tk=dk(),tab=WS.tab,T={overview:"Overview",tasks:"Tasks",followups:"Follow-ups",payments:"Payments",notes:"Notes",links:"Files"};
+const rk=t=>t.done?2:t.wip?0:1,tasks=S.tasks.filter(t=>t.client===c.id).sort((a,b)=>rk(a)-rk(b)||((a.due||"9")<(b.due||"9")?-1:1)),open=tasks.filter(t=>!t.done);
+const fus=S.fups.filter(f=>f.client===c.id).sort((a,b)=>(a.done?1:0)-(b.done?1:0)||((a.date||"9")<(b.date||"9")?-1:1)),pays=S.pays.filter(p=>p.client===c.id),its=S.items.filter(i=>i.client===c.id);
+const got=pays.reduce((a,p)=>a+(p.rec||0),0),owed=pays.filter(p=>payst(p)!=="Paid").reduce((a,p)=>a+p.exp-(p.rec||0),0);
+const inl=(k,h)=>`<form data-f="${k}" class="acts" style="margin:10px 0">${h}<button class="btn" type="submit">Add</button></form>`;
+const X=(a,id,l)=>`<button class="sb" data-a="${a}" data-id="${id}">${l}</button>`,em=`<p class="mu">Nothing here yet.</p>`,fl=`style="flex:1 1 150px;margin:0"`,dt=`style="width:auto;margin:0"`;
+const tile=(v,l,w)=>`<div class="tile"><div class="tv${w?" w":""}">${v}</div><div class="tl">${l}</div></div>`;let b="";const W=cwork(c.id);
+if(tab==="overview"){const up=open.filter(t=>t.due).map(t=>[t.due,t.title]);if(c.deadline)up.push([c.deadline,"Project deadline"]);up.sort((x,y)=>x[0]<y[0]?-1:1);
+const pf=fus.filter(f=>!f.done),lf=pf.filter(f=>f.date&&f.date<tk).length,pa=its.filter(i=>i.status==="sent").length,ac=S.act.filter(a=>a.client===c.id).slice(0,6);
+const rows=[["Contact",c.contact],["Phone",c.phone],["Email",c.email],["Monthly fee",c.fee?kes(c.fee):""],["Started",c.start?fmtD(c.start):""],["Website",c.site]].filter(r=>r[1]);
+b=`<div class="note">${rows.map(r=>`<div class="sm"><span class="mu">${r[0]}:</span> ${esc(r[1])}</div>`).join("")||`<p class="mu sm">No details added yet.</p>`}${c.notes?`<p class="sm" style="white-space:pre-wrap">${esc(c.notes)}</p>`:""}</div>${c.proj?`<p><b>Current project:</b> ${esc(c.proj)}</p>`:""}<div class="tiles">${tile(open.length,"Tasks remaining")}${tile(open.filter(t=>t.pend).length,"Pending")}${tile(pf.length,"Follow-ups"+(lf?" ("+lf+" overdue)":""),lf)}${tile(kes(owed),"Outstanding",owed)}</div>${cwBlock(W)}<h2 style="margin-top:20px">Upcoming deadlines</h2>${up.slice(0,4).map(u=>`<div class="row sm">${fmtD(u[0])} \u00b7 ${esc(u[1])}</div>`).join("")||em}<h2 style="margin-top:20px">Recent activity</h2>${ac.map(a=>`<div class="row sm"><span class="mu">${new Date(a.at).toLocaleDateString()}</span> ${esc(a.text)}</div>`).join("")||em}<div class="acts" style="margin-top:16px"><button class="btn g" data-a="cedit" data-id="${c.id}">Edit client</button><button class="btn g" data-a="carch" data-id="${c.id}">${c.arch?"Restore client":"Archive client"}</button></div>`}
+else if(tab==="tasks")b=inl("ctask",`<input type="text" name="title" required placeholder="New task or deliverable" aria-label="Task title" ${fl}><select name="cat" aria-label="Category" ${dt}>${CATS.map(o=>`<option>${o}</option>`).join("")}</select><select name="pri" aria-label="Priority" ${dt}><option value="med">Medium</option><option value="high">High</option><option value="low">Low</option></select><input type="date" name="due" aria-label="Due date" ${dt}>`)+(cgroups(W,function(t){return t.pend&&!t.done?X("res",t.id,"Resume"):X("tst",t.id,t.done?"Reopen":t.wip?"Complete":"Start")},true)||em);
+else if(tab==="approvals")b=inl("citem",`<input type="text" name="title" required placeholder="Content title" aria-label="Title" ${fl}><input type="text" name="body" placeholder="Description or caption" aria-label="Description" ${fl}><input type="date" name="date" aria-label="Publish date" ${dt}>`)+(its.map(i=>`<div class="note"><b>${esc(i.title)}</b>${i.date?` <span class="sm mu">\u00b7 publish ${fmtD(i.date)}</span>`:""}${i.body?`<div class="sm" style="white-space:pre-wrap">${esc(i.body)}</div>`:""}${i.status==="changes"&&i.note?`<div class="sm od">To change: ${esc(i.note)}</div>`:""}<div class="acts"><select data-f="istat" data-id="${i.id}" aria-label="Approval status" ${dt}>${Object.keys(IS).map(k=>`<option value="${k}" ${i.status===k?"selected":""}>${IS[k]}</option>`).join("")}</select>${X("idl",i.id,"Delete")}</div></div>`).join("")||em)+`<h2 style="margin-top:22px">Client feedback log</h2><form data-f="cmsg" style="margin:10px 0"><select name="from" aria-label="From"><option>Client</option><option>Me</option></select><textarea name="text" rows="2" required placeholder="Feedback or revision request"></textarea><button class="btn" type="submit">Save</button></form>`+(S.msgs.filter(m=>m.client===c.id).sort((x,y)=>y.at-x.at).map(m=>`<div class="note"><span class="sm mu">${esc(m.from)} \u00b7 ${new Date(m.at).toLocaleDateString()}</span><div style="white-space:pre-wrap">${esc(m.text)}</div><div class="acts">${X("mdl",m.id,"Delete")}</div></div>`).join("")||em);
+else if(tab==="followups")b=inl("cfu",`<input type="text" name="who" placeholder="Who to contact" aria-label="Who" ${fl}><input type="text" name="text" required placeholder="Reason" aria-label="Reason" ${fl}><input type="date" name="date" aria-label="Date" ${dt}>`)+(fus.map(f=>{const late=!f.done&&f.date&&f.date<tk;return `<div class="row ${f.done?"dn":""}"><button class="ck" data-a="fut" data-id="${f.id}" aria-label="Toggle done">${f.done?"\u2713":""}</button><div class="tx"><div>${f.who?esc(f.who)+" \u2014 ":""}${esc(f.text)}</div><div class="sm ${late?"od":"mu"}">${f.date?(late?"Overdue, ":"")+fmtD(f.date):"No date"}</div></div>${X("fud",f.id,"Delete")}</div>`}).join("")||em);
+else if(tab==="payments")b=`<p class="mu">Received ${kes(got)} \u00b7 Outstanding ${kes(owed)}</p>${c.fee?`<button class="btn g" data-a="pret">+ Log this month\u2019s retainer</button>`:""}`+`<button class="btn g" data-a="inew" data-c="${c.id}" style="margin:6px 0 10px">+ Add invoice</button>`+(pays.map(p=>payRow(p,0)).join("")||em);
+else if(tab==="notes")b=`<form data-f="cnote" style="margin:10px 0"><select name="kind" aria-label="Type">${Object.keys(KN).map(k=>`<option value="${k}">${KN[k]}</option>`).join("")}</select><textarea name="text" rows="3" required placeholder="Write it down\u2026"></textarea><button class="btn" type="submit">Save</button></form>`+(S.cnotes.filter(n=>n.client===c.id).map(n=>`<div class="note"><span class="sm mu">${KN[n.kind]||"Note"} \u00b7 ${new Date(n.at).toLocaleDateString()}</span><div style="white-space:pre-wrap">${esc(n.text)}</div><div class="acts">${X("cnd",n.id,"Delete")}</div></div>`).join("")||em);
+else b=inl("clink",`<input type="text" name="label" placeholder="Title (e.g. Google Drive)" aria-label="Title" ${fl}><input type="text" name="url" required placeholder="URL" aria-label="URL" ${fl}>`)+(S.links.filter(l=>l.client===c.id).map(l=>`<div class="row"><div class="tx"><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a><div class="mu sm">${esc(l.url)}</div></div>${X("lkd",l.id,"Delete")}</div>`).join("")||em);
+return `<p><button class="lnk" data-a="wback">\u2190 All clients</button></p><h1>${esc(c.name)}</h1><p class="mu">${c.arch?"Archived":c.status}</p><div class="chips">${Object.keys(T).map(x=>`<button class="chip ${tab===x?"on":""}" data-a="wtab" data-t="${x}">${T[x]}</button>`).join("")}</div>${b}`}
+const MO={m:dk().slice(0,7),t:"overview"},EC=["Food","Transport","Shopping","Bills","Family","Personal care","Business","Savings","Other"];
+const mname=m=>new Date(m+"-01T00:00").toLocaleDateString(undefined,{month:"long",year:"numeric"});
+const shiftM=(m,n)=>{const d=new Date(m+"-01T00:00");d.setMonth(d.getMonth()+n);return dk(d).slice(0,7)};
+const recIn=(p,m)=>p.hist&&p.hist.length?p.hist.filter(x=>x.d.startsWith(m)).reduce((a,x)=>a+x.a,0):(p.rec&&p.paidOn&&p.paidOn.startsWith(m)?p.rec:0);
+function pay(p,a){a=Math.min(a,p.exp-(p.rec||0));if(!(a>0))return;p.hist=p.hist||[];p.hist.push({d:dk(),a:a});p.rec=(p.rec||0)+a;if(p.rec>=p.exp)p.paidOn=dk();act(p.client,"Payment received: "+kes(a))}
+function payRow(p,sc){const s=payst(p),X=(a,l)=>`<button class="sb" data-a="${a}" data-id="${p.id}">${l}</button>`;
+return `<div class="row"><div class="tx"><div>${sc?esc(cn(p.client))+" \u00b7 ":""}${esc(p.note||"Payment")} \u00b7 ${kes(p.exp)}</div><div class="sm ${s==="Overdue"?"od":"mu"}">${s}${p.rec&&s!=="Paid"?" \u00b7 "+kes(p.exp-p.rec)+" left":""}${p.due?" \u00b7 due "+fmtD(p.due):""}${p.sendBy&&!p.sent?" \u00b7 send invoice by "+fmtD(p.sendBy):""}${p.sent?" \u00b7 invoice sent":""}</div><div class="acts">${s!=="Paid"?X("ppay","Part payment")+X("pm","Mark paid"):""}${p.sendBy&&!p.sent?X("isent","Invoice sent"):""}${s!=="Paid"&&p.due&&p.due<=addDays(3)?(p.chased?`<span class="sm mu">Chase set</span>`:X("chase","Chase")):""}${X("pd","Delete")}</div></div></div>`}
+function invForm(cid){const cs=S.clients.filter(c=>!c.arch);if(!cs.length)return '<h3>Add invoice</h3><p class="mu">Add a client in Work first.</p><div class="acts"><button class="btn g" data-a="close">Close</button></div>';
+return `<h3>Add invoice</h3><form data-f="inv" style="margin-top:12px"><label>Client</label><select name="client">${cs.map(c=>`<option value="${c.id}" ${c.id===cid?"selected":""}>${esc(c.name)}</option>`).join("")}</select><label>Amount (KES)</label><input type="number" name="exp" min="1" required><label>Description or invoice number</label><input type="text" name="note"><label>Payment due date</label><input type="date" name="due"><label>Send invoice by (optional)</label><input type="date" name="send"><div class="acts"><button class="btn" type="submit">Save</button><button class="btn g" type="button" data-a="close">Cancel</button></div></form>`}
+function moneyAlerts(){const tk=dk(),live=id=>S.clients.some(c=>c.id===id&&!c.arch),mp=S.pays.filter(p=>live(p.client)&&payst(p)!=="Paid"),s=mp.filter(p=>p.sendBy&&!p.sent&&p.sendBy<=addDays(1)),d=mp.filter(p=>p.due&&p.due<=addDays(3));
+if(!s.length&&!d.length)return"";const r=(t,sub,c)=>`<div class="row"><div class="tx" data-a="mgo"><div>${t}</div><div class="sm ${c}">${sub}</div></div></div>`;
+return `<section class="blk"><div class="lh"><h2>Money</h2></div>${s.map(p=>r("Send invoice: "+esc(p.note||kes(p.exp)),esc(cn(p.client))+" \u00b7 by "+fmtD(p.sendBy),p.sendBy<tk?"od":"mu")).join("")}${d.map(p=>r(esc(cn(p.client))+" \u00b7 "+kes(p.exp-(p.rec||0))+(p.due<tk?" overdue":" due "+fmtD(p.due)),esc(p.note||""),p.due<tk?"od":"mu")).join("")}</section>`}
+function bwk(){var d=new Date(),dow=(d.getDay()+6)%7,a=new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow),b=new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow+6);return{s:dk(a),e:dk(b),left:7-dow,a:a,b:b}}
+function wbud(){return typeof S.wbud==="number"&&isFinite(S.wbud)&&S.wbud>0?S.wbud:0}
+function wspent(){var w=bwk();return S.txs.filter(function(t){return t.type==="exp"&&t.cat!=="Savings"&&t.date>=w.s&&t.date<=w.e}).reduce(function(a,t){return a+t.amt},0)}
+function wstate(){var b=wbud(),sp=wspent(),w=bwk();if(!b)return{b:0,sp:sp,w:w,k:"none"};var left=b-sp;return{b:b,sp:sp,w:w,left:left,pct:Math.round(sp/b*100),k:sp>b?"over":sp>=b*.8?"near":"ok",per:left>0?Math.floor(left/w.left):0}}
+function budCard(){var q=wstate(),f=function(d){return d.toLocaleDateString(undefined,{day:"numeric",month:"short"})},lab=f(q.w.a)+" – "+f(q.w.b);
+var inp='<p class="sm mu" style="margin:10px 0 0">Weekly budget (KES): <input type="number" min="0" step="100" value="'+(q.b||"")+'" placeholder="e.g. 5000" data-f="wbud" class="hin" aria-label="Weekly budget in KES"> <span>(leave empty to turn off)</span></p>';
+if(q.k==="none")return '<section class="blk bc"><div class="lh"><h2>This week</h2><span class="mu sm">'+lab+'</span></div><p class="sm" style="margin:6px 0 0">Spent so far: <b>'+kes(q.sp)+'</b>. Set a weekly budget below to see how you’re doing.</p><p class="sm mu" style="margin:4px 0 0">Savings transfers aren’t counted as spending.</p>'+inp+'</section>';
+var cl=q.k==="over"?"od":"mu",msg=q.k==="over"?'<p class="sm od"><b>Over budget by '+kes(-q.left)+'.</b> You’ve spent '+q.pct+'% of this week’s budget. Consider holding off on non-essentials until Monday.</p>':q.k==="near"?'<p class="sm"><b>Close to your limit.</b> '+kes(q.left)+' left for '+q.w.left+(q.w.left===1?" day":" days")+(q.per?' (about '+kes(q.per)+' a day).':'.')+'</p>':'<p class="sm mu">'+kes(q.left)+' left for '+q.w.left+(q.w.left===1?" day":" days")+' (about '+kes(q.per)+' a day).</p>';
+return '<section class="blk bc"><div class="lh"><h2>This week</h2><span class="mu sm">'+lab+'</span></div><div class="big'+(q.k==="over"?" od":"")+'" style="margin-top:6px">'+kes(q.sp)+' <span class="mu sm" style="font:14px -apple-system,sans-serif">of '+kes(q.b)+'</span></div><div class="bar" aria-hidden="true"><i style="width:'+Math.min(100,q.pct)+'%;'+(q.k==="over"?"background:#c7403f":"")+'"></i></div>'+msg+'<p class="sm mu" style="margin:0">Savings transfers aren’t counted as spending.</p>'+inp+'</section>'}
+function budNote(){var q=wstate();if(q.k!=="over"&&q.k!=="near")return"";return '<p class="note sm">'+(q.k==="over"?'<b>Over your weekly budget</b> by '+kes(-q.left)+'. ':'<b>Nearly at your weekly budget</b> ('+q.pct+'% spent, '+kes(q.left)+' left). ')+'<button class="lnk" data-a="bgo" style="padding:0">See this week</button></p>'}
+function wbLine(){var q=wstate();if(q.k==="none")return"";return '<p class="sm '+(q.k==="over"?"od":"mu")+'" style="margin:8px 0 0">This week: '+kes(q.sp)+' of '+kes(q.b)+' budget'+(q.k==="over"?" (over by "+kes(-q.left)+")":q.k==="near"?" (close to limit)":"")+'. <button class="lnk" data-a="bgo" style="padding:0">Details</button></p>'}
+function vMoney(){const m=MO.m,T={overview:"Overview",invoices:"Invoices",personal:"Personal",savings:"Savings"},sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
+const nav=`<div class="acts" style="align-items:center;margin:4px 0 8px"><button class="sb" data-a="mm" data-n="-1" aria-label="Previous month">\u2039</button><b>${mname(m)}</b><button class="sb" data-a="mm" data-n="1" aria-label="Next month">\u203a</button></div>`,tile=(v,l,w)=>`<div class="tile"><div class="tv${w?" w":""}">${v}</div><div class="tl">${l}</div></div>`;
+const head=`<h1>Money</h1><div class="chips" style="margin-top:10px">${Object.keys(T).map(k=>`<button class="chip ${MO.t===k?"on":""}" data-a="mt" data-t="${k}">${T[k]}</button>`).join("")}</div>`,tx=S.txs.filter(t=>t.date.startsWith(m)),mine=tx.filter(t=>t.type==="exp"),pi=sum(tx.filter(t=>t.type==="inc"),t=>t.amt),pe=sum(mine,t=>t.amt);
+if(MO.t==="savings")return head+vSavings();
+if(MO.t==="invoices"){const un=S.pays.filter(p=>payst(p)!=="Paid").sort((a,b)=>(a.due||"9")<(b.due||"9")?-1:1),pd=S.pays.filter(p=>payst(p)==="Paid").sort((a,b)=>(b.paidOn||"")<(a.paidOn||"")?-1:1).slice(0,8);
+return head+`<p><button class="btn" data-a="inew">+ Add invoice</button></p><h2>Unpaid</h2>${un.map(p=>payRow(p,1)).join("")||`<p class="mu">Nothing outstanding.</p>`}<h2 style="margin-top:22px">Recently paid</h2>${pd.map(p=>payRow(p,1)).join("")||`<p class="mu">None yet.</p>`}`}
+if(MO.t==="personal")return head+nav+budCard()+`<form data-f="tx" class="acts" style="margin:10px 0"><select name="type" aria-label="Type" style="width:auto;margin:0"><option value="exp">Expense</option><option value="inc">Income</option></select><input type="number" name="amt" min="1" required placeholder="Amount (KES)" aria-label="Amount" style="flex:1 1 110px;margin:0"><select name="cat" aria-label="Category" style="width:auto;margin:0">${EC.map(c=>`<option>${c}</option>`).join("")}</select><input type="date" name="date" value="${dk()}" aria-label="Date" style="width:auto;margin:0"><input type="text" name="note" placeholder="Note" aria-label="Note" style="flex:1 1 120px;margin:0"><button class="btn" type="submit">Add</button></form>`+(tx.sort((a,b)=>a.date<b.date?1:-1).map(t=>`<div class="row"><div class="tx"><div>${t.type==="inc"?"+":"\u2212"}${kes(t.amt)} \u00b7 ${esc(t.cat)}</div><div class="mu sm">${fmtD(t.date)}${t.note?" \u00b7 "+esc(t.note):""}</div></div><button class="sb" data-a="txd" data-id="${t.id}">Delete</button></div>`).join("")||`<p class="mu">No entries this month.</p>`);
+const ex=sum(S.pays.filter(p=>p.due&&p.due.startsWith(m)),p=>p.exp),cr=sum(S.pays,p=>recIn(p,m)),out=sum(S.pays.filter(p=>payst(p)!=="Paid"),p=>p.exp-(p.rec||0)),ov=sum(S.pays.filter(p=>payst(p)==="Overdue"),p=>p.exp-(p.rec||0)),pct=ex?Math.min(100,Math.round(cr/ex*100)):0,cats={};mine.forEach(t=>cats[t.cat]=(cats[t.cat]||0)+t.amt);
+return head+nav+`<div class="tiles">${tile(kes(ex),"Expected (invoices due)")}${tile(kes(cr),"Client money received")}${tile(kes(pi),"Personal income")}${tile(kes(pe),"Spent")}${tile(kes(cr+pi-pe),"Left this month",cr+pi-pe<0)}${tile(kes(out),"Outstanding (all time)",out)}${tile(kes(ov),"Overdue",ov)}</div>${wbLine()}${ex?`<p class="sm mu" style="margin-bottom:0">Received vs expected: ${pct}%</p><div class="bar"><i style="width:${pct}%"></i></div>`:""}<h2 style="margin-top:20px">Spending by category</h2>${Object.keys(cats).sort((a,b)=>cats[b]-cats[a]).map(k=>`<div class="row"><div class="tx">${esc(k)}</div><div>${kes(cats[k])}</div></div>`).join("")||`<p class="mu">No spending logged this month.</p>`}`}
+const saved=p=>(p.hist||[]).reduce((a,x)=>a+x.a,0);
+function potForm(p){p=p||{};return `<h3>${p.id?"Edit pot":"New savings pot"}</h3><form data-f="pot" data-id="${p.id||""}" style="margin-top:12px"><label>Name</label><input type="text" name="name" required value="${esc(p.name)}"><label>Target amount (KES)</label><input type="number" name="target" min="1" required value="${p.target||""}"><label>Target date (optional)</label><input type="date" name="date" value="${p.date||""}">${p.id?"":`<label>Already saved (KES, optional)</label><input type="number" name="start" min="0">`}<div class="acts"><button class="btn" type="submit">Save</button><button class="btn g" type="button" data-a="close">Cancel</button></div></form>`}
+function movForm(id,m){return `<h3>${m==="in"?"Add to pot":"Withdraw"}</h3><form data-f="mov" data-id="${id}" data-m="${m}" style="margin-top:12px"><label>Amount (KES)</label><input type="number" name="amt" min="1" required autofocus><label>Note (optional)</label><input type="text" name="note"><p class="er od sm"></p><div class="acts"><button class="btn" type="submit">Save</button><button class="btn g" type="button" data-a="close">Cancel</button></div></form>`}
+function vSavings(){const tot=S.pots.reduce((a,p)=>a+saved(p),0),tk=dk();
+return `<p><button class="btn" data-a="potnew">+ New pot</button></p>${S.pots.length?`<div class="tiles"><div class="tile"><div class="tv">${kes(tot)}</div><div class="tl">Total saved</div></div><div class="tile"><div class="tv">${S.pots.length}</div><div class="tl">Pots</div></div></div>`:`<p class="mu">No savings pots yet. Create one for an emergency fund, a laptop, travel\u2026</p>`}`+S.pots.map(p=>{const s=saved(p),pct=Math.max(0,Math.min(100,Math.round(s/p.target*100))),left=Math.max(0,p.target-s),dl=p.date?Math.ceil((new Date(p.date+"T00:00")-new Date(tk+"T00:00"))/864e5):null;
+return `<div class="note"><b>${esc(p.name)}</b><div class="bar"><i style="width:${pct}%"></i></div><div class="sm">${kes(s)} of ${kes(p.target)} \u00b7 ${pct}%</div><div class="sm mu">${left?kes(left)+" to go":"Target reached"}${p.date?" \u00b7 by "+fmtD(p.date)+(left?(dl<0?" (date passed)":" ("+dl+" days)"):""):""}</div>${(p.hist||[]).slice(-3).reverse().map(x=>`<div class="sm mu">${fmtD(x.d)} \u00b7 ${x.a>0?"+":"\u2212"}${kes(Math.abs(x.a))}${x.note?" \u00b7 "+esc(x.note):""}</div>`).join("")}<div class="acts"><button class="sb" data-a="potin" data-id="${p.id}">Add</button><button class="sb" data-a="potout" data-id="${p.id}">Withdraw</button><button class="sb" data-a="potedit" data-id="${p.id}">Edit</button><button class="sb" data-a="potdel" data-id="${p.id}">Delete</button></div></div>`}).join("")}
+const GS={id:null,f:"year"},GT={year:"Yearly",month:"Monthly",day:"Daily"};
+const gn=id=>(S.goals.find(g=>g.id===id)||{}).title||"";
+function gprog(g){const ts=S.tasks.filter(t=>t.goal===g.id),ms=g.ms||[],tot=ts.length+ms.length,dn=ts.filter(t=>t.done).length+ms.filter(m=>m.done).length;return{tot:tot,dn:dn,pct:tot?Math.round(dn/tot*100):0}}
+function gnext(g){const m=(g.ms||[]).find(m=>!m.done);if(m)return m.t;const t=S.tasks.find(t=>t.goal===g.id&&!t.done);return t?t.title:""}
+const wk=()=>[6,5,4,3,2,1,0].map(i=>addDays(-i)),wkn=g=>wk().filter(d=>g.log&&g.log[d]).length,dots=g=>wk().map(d=>g.log&&g.log[d]?"●":"○").join(" ");
+function dailyGoals(){const L=S.goals.filter(g=>g.type==="day"&&!g.done);if(!L.length)return"";const tk=dk();
+return `<section class="blk"><div class="lh"><h2>Daily goals</h2><span class="mu sm">${L.filter(g=>g.log&&g.log[tk]).length} of ${L.length}</span></div>${L.map(g=>`<div class="row ${g.log&&g.log[tk]?"dn":""}"><button class="ck" data-a="gtog" data-id="${g.id}" aria-label="Done today">${g.log&&g.log[tk]?"✓":""}</button><div class="tx" data-a="ggo" data-id="${g.id}"><div>${esc(g.title)}</div><div class="mu sm">${wkn(g)} of 7 days${g.parent?" · toward "+esc(gn(g.parent)):""}</div></div></div>`).join("")}</section>`}
+function goalForm(g,type){g=g||{};const t=g.type||type,ps=S.goals.filter(x=>x.id!==g.id&&!x.done&&((t==="day"&&x.type!=="day")||(t==="month"&&x.type==="year")));
+return `<h3>${g.id?"Edit goal":"New "+GT[t].toLowerCase()+" goal"}</h3><form data-f="goal" data-id="${g.id||""}" data-t="${t}" style="margin-top:12px"><label>${t==="day"?"What will you do each day?":"Goal"}</label><input type="text" name="title" required value="${esc(g.title)}"><label>Why it matters (optional)</label><input type="text" name="why" value="${esc(g.why)}">${t==="day"?`<input type="hidden" name="due" value="">`:`<label>Target date (optional)</label><input type="date" name="due" value="${g.due||""}">`}${ps.length?`<label>Supports a bigger goal (optional)</label><select name="parent"><option value="">None</option>${ps.map(x=>`<option value="${x.id}" ${g.parent===x.id?"selected":""}>${esc(x.title)} (${GT[x.type]})</option>`).join("")}</select>`:`<input type="hidden" name="parent" value="">`}<div class="acts"><button class="btn" type="submit">Save</button><button class="btn g" type="button" data-a="close">Cancel</button></div></form>`}
+function gcard(g){const tk=dk();
+if(g.type==="day")return `<div class="row ${g.log&&g.log[tk]?"dn":""}"><button class="ck" data-a="gtog" data-id="${g.id}" aria-label="Done today">${g.log&&g.log[tk]?"✓":""}</button><div class="tx" data-a="gopen" data-id="${g.id}"><div>${esc(g.title)}</div><div class="mu sm">${dots(g)} · ${wkn(g)} of 7 days${g.parent?" · toward "+esc(gn(g.parent)):""}</div></div></div>`;
+const p=gprog(g),nx=gnext(g),wd=S.tasks.filter(t=>t.goal===g.id&&t.doneAt>Date.now()-6048e5).length;
+return `<div class="note" data-a="gopen" data-id="${g.id}" style="cursor:pointer"><b>${esc(g.title)}</b><div class="bar"><i style="width:${p.pct}%"></i></div><div class="sm">${p.tot?p.dn+" of "+p.tot+" steps · "+p.pct+"%":"No steps yet"}${wd?" · "+wd+" task"+(wd>1?"s":"")+" done this week":""}</div>${nx&&!g.done?`<div class="sm mu">Next: ${esc(nx)}</div>`:""}${g.due?`<div class="sm mu">By ${fmtD(g.due)}</div>`:""}${g.parent?`<div class="sm mu">Toward ${esc(gn(g.parent))}</div>`:""}</div>`}
+function vGoals(){const g0=S.goals.find(g=>g.id===GS.id);if(g0)return vGoal(g0);
+const L=S.goals.filter(g=>g.type===GS.f&&!g.done),Dn=S.goals.filter(g=>g.type===GS.f&&g.done);
+return `<h1>Goals</h1><p class="mu">Small daily actions, pointed at bigger things.</p><div class="chips">${Object.keys(GT).map(k=>`<button class="chip ${GS.f===k?"on":""}" data-a="gf" data-f="${k}">${GT[k]}</button>`).join("")}</div><p><button class="btn" data-a="gnew">+ New ${GT[GS.f].toLowerCase()} goal</button></p>`+(L.map(gcard).join("")||`<p class="mu">No ${GT[GS.f].toLowerCase()} goals yet.</p>`)+(Dn.length?`<h2 style="margin-top:22px">Completed</h2>`+Dn.map(gcard).join(""):"")}
+function vGoal(g){const ts=S.tasks.filter(t=>t.goal===g.id).sort((a,b)=>(a.done?1:0)-(b.done?1:0)),p=gprog(g),kids=S.goals.filter(x=>x.parent===g.id),ms=g.ms||[],X=(a,l,m)=>`<button class="sb" data-a="${a}" data-id="${g.id}" ${m?`data-m="${m}"`:""}>${l}</button>`;
+const top=`<p><button class="lnk" data-a="gback">← All goals</button></p><h1>${esc(g.title)}</h1><p class="mu">${GT[g.type]}${g.why?" · "+esc(g.why):""}${g.due?" · by "+fmtD(g.due):""}${g.parent?" · toward "+esc(gn(g.parent)):""}</p>`;
+const btns=`<div class="acts" style="margin-top:16px">${X("gdone",g.done?"Reopen goal":"Mark complete")}${X("gedit","Edit")}${X("gdel","Delete")}</div>`;
+if(g.type==="day")return top+`<p style="font-size:20px">${dots(g)}</p><p class="mu">${wkn(g)} of the last 7 days. A missed day is just a day.</p><p><button class="btn" data-a="gtog" data-id="${g.id}">${g.log&&g.log[dk()]?"Undo today":"Done today"}</button></p>`+btns;
+return top+`<div class="bar"><i style="width:${p.pct}%"></i></div><p class="sm mu">${p.tot?p.dn+" of "+p.tot+" steps done":"Add milestones or link tasks to see progress"}</p>
+<h2 style="margin-top:18px">Milestones</h2><form data-f="gms" class="acts" style="margin:10px 0"><input type="text" name="t" required placeholder="Add a milestone" aria-label="Milestone" style="flex:1 1 180px;margin:0"><button class="btn" type="submit">Add</button></form>${ms.map(m=>`<div class="row ${m.done?"dn":""}"><button class="ck" data-a="gm" data-id="${g.id}" data-m="${m.id}" aria-label="Toggle milestone">${m.done?"✓":""}</button><div class="tx">${esc(m.t)}</div><button class="sb" data-a="gmd" data-id="${g.id}" data-m="${m.id}">Delete</button></div>`).join("")||`<p class="mu">No milestones yet.</p>`}
+<h2 style="margin-top:20px">Tasks toward this goal</h2><form data-f="gtask" class="acts" style="margin:10px 0"><input type="text" name="title" required placeholder="Add a task" aria-label="Task" style="flex:1 1 150px;margin:0"><input type="date" name="due" aria-label="Due date" style="width:auto;margin:0"><button class="btn" type="submit">Add</button></form>${ts.map(t=>row(t,!t.done&&t.day!==dk()?`<button class="sb" data-a="plan" data-id="${t.id}">+ Today</button>`:"")).join("")||`<p class="mu">No tasks linked yet. You can also link any task from its edit screen.</p>`}
+${kids.length?`<h2 style="margin-top:20px">Smaller goals under this</h2>`+kids.map(k=>`<div class="row"><div class="tx" data-a="gopen" data-id="${k.id}"><div>${esc(k.title)}</div><div class="mu sm">${GT[k.type]}</div></div></div>`).join(""):""}
+<h2 style="margin-top:20px">Notes</h2><textarea rows="4" data-f="gnote" data-id="${g.id}" placeholder="Anything worth remembering about this goal">${esc(g.notes)}</textarea>`+btns}
+let TFN=null,TT=null,RP=null;
+function toast(msg,o){o=o||{};TFN=o.fn||null;ERRT=!!o.err;var el=document.getElementById("toast");el.innerHTML="<span>"+esc(msg)+"</span><span>"+(o.act?'<button data-a="tact">'+esc(o.act)+"</button>":"")+'<button data-a="tx" aria-label="Dismiss message">✕</button></span>';el.classList.add("on");clearTimeout(TT);if(!o.sticky)TT=setTimeout(hideT,o.ms||10000)}
+function hideT(){clearTimeout(TT);ERRT=false;document.getElementById("toast").classList.remove("on");TFN=null}
+var TH_MEM="auto";
+function curTheme(){try{return localStorage.getItem("dayone-theme")||"auto"}catch(e){return TH_MEM}}
+function applyTheme(t){var r=document.documentElement;if(["light","dark","pink","lavender","blue","burgundy"].indexOf(t)>-1)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");try{var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",(getComputedStyle(r).getPropertyValue("--bg")||"").trim()||"#ffffff")}catch(e){}}
+function setTheme(t){TH_MEM=t;try{if(t==="auto")localStorage.removeItem("dayone-theme");else localStorage.setItem("dayone-theme",t)}catch(e){}applyTheme(t)}
+applyTheme(curTheme());
+var THEMES=[["auto","Match my phone","White by day, black at night",["#ffffff","#000000"]],["light","White","Always light",["#ffffff","#c4407a"]],["dark","Black","Always dark",["#000000","#f58fba"]],["pink","Pastel pink","Soft blush and rose",["#fdf2f7","#b5497b"]],["lavender","Lavender","Soft lilac and violet",["#f6f2fd","#7b5ac8"]],["blue","Light blue","Fresh sky blue",["#f1f7fd","#2f6fb3"]],["burgundy","Burgundy","Deep wine and rose",["#2b0d18","#f0a3b8"]]];
+function openTheme(){var c=curTheme();openM('<h3>Appearance</h3><p class="mu sm">Pick how DAY ONE looks. This only changes colours. Your data stays exactly as it is.</p>'+THEMES.map(function(t){return '<button class="mrow" data-a="theme" data-t="'+t[0]+'" style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="display:inline-flex;width:34px;height:34px;border-radius:50%;border:1px solid var(--ln);overflow:hidden;flex:none"><i style="flex:1;background:'+t[3][0]+'"></i><i style="flex:1;background:'+t[3][1]+'"></i></span><span style="flex:1"><b>'+t[1]+'</b><br><span class="mu sm">'+t[2]+'</span></span><span aria-hidden="true">'+(c===t[0]?"✓":"")+'</span></button>'}).join("")+'<div class="acts"><button class="btn g" data-a="close">Done</button></div>')}
+function stDiag(){var fr,live="ok",sa;try{fr=window.self!==window.top}catch(e){fr=true}
+try{localStorage.setItem("dayone-t","1");localStorage.removeItem("dayone-t")}catch(e){live="BLOCKED ("+((e&&e.name)||"error")+")"}
+sa=!!(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches));
+return["Storage right now: "+live,"Storage at app start: "+(STORE?"working":"blocked"+(STERR?" ("+STERR+")":"")),"Last save: "+(SAVEFAIL?"FAILED":"ok"),"Saved data found at app start: "+(RAW?"yes, "+Math.max(1,Math.round(RAW.length/1024))+" KB":"no"),"Address: "+location.protocol+"//"+(location.host||"(none)"),"Inside another page (frame): "+(fr?"yes":"no"),"Home Screen app: "+(sa?"yes":"no"),"Cookies allowed: "+(navigator.cookieEnabled?"yes":"no"),"Browser: "+navigator.userAgent].join("\n")}
+function openStorage(){openM('<h3>Storage check</h3><p class="mu sm">This only reads information. It changes nothing. If storage says BLOCKED, your browser, or the page DAY ONE is shown inside, is refusing to let it save. Copy this and send it to Claude.</p><textarea id="sdt" rows="9" readonly aria-label="Storage report">'+esc(stDiag())+'</textarea><div class="acts"><button class="btn" data-a="sdcopy">Copy report</button><button class="btn g" data-a="close">Close</button></div>')}
+function warnBanner(){var h="";if(!STORE)h+='<p class="note sm">This browser isn’t letting DAY ONE save anything, so what you add will be lost when you close it'+(STERR?' (reason: '+esc(STERR)+')':'')+'. <button class="lnk" data-a="bk" style="padding:0">Back up</button> <button class="lnk" data-a="sck" style="padding:0">Storage check</button></p>';
+if(SAVEFAIL&&STORE)h+='<p class="note sm">Your latest changes aren’t saved on this device. <button class="lnk" data-a="bk" style="padding:0">Back up now</button></p>';
+if(LOADERR!==null)h+='<p class="note sm">DAY ONE couldn’t read your saved data, so it started empty. The unreadable copy is kept. <button class="lnk" data-a="unr" style="padding:0">Show copy</button></p>';return h}
+function delU(key,id,label,redraw){redraw=redraw||render;var i=S[key].findIndex(function(x){return x.id===id});if(i<0)return;var rec=S[key].splice(i,1)[0];if(!save()){S[key].splice(i,0,rec);redraw();return}redraw();toast(label+" deleted",{act:"Undo",fn:function(){S[key].splice(Math.min(i,S[key].length),0,rec);save();redraw()}})}
+function delMs(gid,mid){var g=S.goals.find(function(x){return x.id===gid});if(!g||!g.ms)return;var i=g.ms.findIndex(function(m){return m.id===mid});if(i<0)return;var rec=g.ms.splice(i,1)[0];if(!save()){g.ms.splice(i,0,rec);render();return}render();toast("Milestone deleted",{act:"Undo",fn:function(){g.ms.splice(Math.min(i,g.ms.length),0,rec);save();render()}})}
+function openSample(){var ts=S.tasks.filter(function(t){return t.sm}),ns=S.notes.filter(function(n){return n.sm});if(!ts.length&&!ns.length){S.sample=false;save();render();toast("No sample items found. Nothing was removed.");return}
+openM('<h3>Remove sample data?</h3><p class="mu sm">Only these sample items will be removed. Everything else you created stays.</p>'+ts.map(function(t){return '<div class="sm">Task: '+esc(t.title)+"</div>"}).join("")+ns.map(function(n){return '<div class="sm">Note: '+esc(n.text.slice(0,60))+"</div>"}).join("")+'<p class="sm mu">If one of these tasks is really yours, press Cancel, open it and tap Save. That keeps it.</p><div class="acts"><button class="btn" data-a="sgo">Remove these</button><button class="btn g" data-a="close">Cancel</button></div>')}
+function focusSnap(){if(F.away)return{mode:F.away.mode,len:F.away.len,left:0,run:true,end:F.away.end,task:F.away.task};return{mode:F.mode,len:F.len,left:F.left,run:F.run,end:F.end,task:F.task}}
+function focusSave(){S.focus=focusSnap();return save()}
+function elapsedSec(){var rem=F.run?Math.max(0,Math.round((F.end-Date.now())/1000)):F.left;return Math.max(0,F.len-rem)}
+function abandonFocus(){if(F.away){F.away=null;F.left=F.len;return}if(F.mode!=="focus")return;var e=elapsedSec();if(e>=60){S.sessions.push({id:uid(),date:dk(),mins:+(e/60).toFixed(2),task:F.task,partial:true,planned:F.len/60});if(save())toast("Saved "+Math.max(1,Math.round(e/60))+" min of focus time")}}
+function awayNote(){var a=F.away;return a?'<p class="note sm">Your '+Math.round(a.len/60)+"-minute focus timer finished while you were away. Did you focus the whole time? "+'<button class="lnk" data-a="aws" style="padding:0">Yes, count it</button> <button class="lnk" data-a="awn" style="padding:0">No</button></p>':""}
+function openAway(){var a=F.away;if(!a)return;openM('<h3>Your timer finished while you were away</h3><p class="mu">A '+Math.round(a.len/60)+"-minute focus session ended at "+esc(new Date(a.end).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}))+'. Did you focus the whole time?</p><div class="acts"><button class="btn" data-a="aws">Yes, count it</button><button class="btn g" data-a="awn">No, don’t count it</button></div><p class="sm mu">Not sure? Choose No. Only time you confirm is counted.</p>')}
+function awayAns(yes){var a=F.away;if(!a)return;F.away=null;if(yes)S.sessions.push({id:uid(),date:dk(new Date(a.end)),mins:a.len/60,task:a.task,confirmed:true});F.run=false;F.left=F.len;focusSave();closeM();render();toast(yes?"Counted "+Math.round(a.len/60)+" min of focus":"Not counted")}
+function cnt(x){var o={};["tasks","notes","clients","fups","pays","cnotes","links","txs","pots","goals","sessions"].forEach(function(k){o[k]=(x[k]||[]).length});return o}
+function cntTxt(c){var L={tasks:"tasks",notes:"notes",clients:"clients",fups:"follow-ups",pays:"invoices",cnotes:"client notes",links:"links",txs:"money entries",pots:"savings pots",goals:"goals",sessions:"focus sessions"},a=[];for(var k in L)if(c[k])a.push(c[k]+" "+L[k]);return a.join(", ")||"nothing yet"}
+function bkText(pretty){return JSON.stringify({app:"DAY ONE",format:1,exportedAt:new Date().toISOString(),counts:cnt(S),data:S},null,pretty?1:0)}
+function dlFile(text,name,mime,cb){var r=dlGo(text,name,mime,cb);if(r!=="async"&&cb)cb(r);return r}
+function dlGo(text,name,mime,cb){mime=mime||"application/json";
+if(cb&&window.claude&&typeof claude.use==="function"){var dn=false,fin=function(r){if(dn)return;dn=true;cb(r)};try{claude.use("downloads").then(function(d){if(!d||typeof d.save!=="function"){fin(dlSync(text,name,mime));return}d.save({filename:name,data:text}).then(function(){fin("saved")},function(){fin("declined")})},function(){fin(dlSync(text,name,mime))});return"async"}catch(e){}}
+return dlSync(text,name,mime)}
+function dlSync(text,name,mime){mime=mime||"application/json";
+try{if(window.matchMedia&&matchMedia("(pointer:coarse)").matches&&navigator.canShare&&typeof File==="function"){var f=new File([text],name,{type:mime});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:"DAY ONE backup"}).catch(function(){});return"share"}}}catch(e){}
+try{var u=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement("a");a.href=u;a.download=name;a.style.display="none";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},5000);return"link"}catch(e){return""}}
+function openBackup(){openM('<h3>Backup &amp; restore</h3><p class="mu sm">Your data lives only in this browser on this device. Nothing is sent anywhere, and nothing syncs. A backup is the only way to recover or move it.</p><div class="acts"><button class="btn" data-a="bdl">Download backup file</button><button class="btn g" data-a="bcopy">Copy backup text</button></div><p class="sm mu" id="bst">This backup holds: '+esc(cntTxt(cnt(S)))+'.</p><textarea id="bkt" rows="3" readonly aria-label="Backup text">'+esc(bkText(false))+'</textarea><div class="acts"><button class="btn g" data-a="bdone">I saved it</button></div><h3 style="margin-top:22px">Restore</h3><p class="mu sm">Choose a DAY ONE backup file or paste backup text. You will see what it contains before anything is replaced.</p><input type="file" id="bkf" accept=".json,application/json,text/plain"><textarea id="rbt" rows="3" placeholder="…or paste backup text here" aria-label="Backup text to restore"></textarea><p class="od sm" id="rer"></p><div class="acts"><button class="btn g" data-a="rchk">Check backup</button><button class="btn g" data-a="close">Close</button></div><p class="sm"><button class="lnk" data-a="sck" style="padding:0">Storage check</button> <span class="mu">(why saving may be blocked)</span></p><div class="acts" style="display:none"></div>')}
+function readBk(i){var f=i.files&&i.files[0];if(!f)return;if(f.size>5e6){$("#rer").textContent="That file is too large to be a DAY ONE backup.";return}var rd=new FileReader();rd.onload=function(){$("#rbt").value=String(rd.result);$("#rer").textContent="Loaded "+f.name+". Now press Check backup."};rd.onerror=function(){$("#rer").textContent="Couldn’t read that file."};rd.readAsText(f)}
+function openRestore(r){var cur=cnt(S),inc=cnt(r.data),warn=[],when=r.meta.at&&!isNaN(Date.parse(r.meta.at))?new Date(r.meta.at).toLocaleString():"";["tasks","clients","pays","goals","notes"].forEach(function(k){if((inc[k]||0)<(cur[k]||0))warn.push(k)});
+openM("<h3>Restore this backup?</h3><p class=\"sm\">"+(when?"Made "+esc(when)+". ":"")+"It contains: "+esc(cntTxt(inc))+".</p><p class=\"sm mu\">Right now on this device: "+esc(cntTxt(cur))+".</p>"+(warn.length?"<p class=\"sm od\">This backup has fewer "+esc(warn.join(", "))+" than you have now. Those newer records will be lost.</p>":"")+"<p class=\"sm\">Restoring <b>replaces everything</b> currently in DAY ONE on this device. Anything added since this backup was made will be gone. You can undo for about 15 seconds afterwards, or download your current data first.</p><div class=\"acts\"><button class=\"btn\" data-a=\"rgo\">Replace my data</button><button class=\"btn g\" data-a=\"rdl\">Download current data first</button><button class=\"btn g\" data-a=\"close\">Cancel</button></div><p class=\"sm mu\" id=\"rst\"></p>")}
+var BK={tasks:["title","s"],notes:["text","s"],clients:["name","s"],fups:["text","s"],pays:["exp","n"],cnotes:["text","s"],links:["url","s"],txs:["amt","n"],pots:["target","n"],goals:["title","s"],sessions:["mins","n"],items:["title","s"],msgs:["text","s"],act:["text","s"],events:null};
+function isObj(r){return !!r&&typeof r==="object"&&!Array.isArray(r)}
+function vbk(text){var x,meta={};try{x=JSON.parse(text)}catch(e){return{err:"That isn’t readable as a DAY ONE backup. The text may be cut off, or it may not be a backup at all."}}
+if(isObj(x)&&x.app==="DAY ONE"&&"data" in x){if(typeof x.format!=="number"||x.format>1)return{err:"This backup was made by a newer version of DAY ONE, so it can’t be restored safely here."};meta.at=x.exportedAt;x=x.data}
+if(!isObj(x))return{err:"This doesn’t look like a DAY ONE backup."};
+if(!Array.isArray(x.tasks)||!Array.isArray(x.notes))return{err:"This doesn’t look like a DAY ONE backup: it has no tasks and notes lists."};
+var out={};
+for(var k in BK){if(x[k]===undefined)continue;if(!Array.isArray(x[k]))return{err:"The “"+k+"” section of this backup is damaged."};var rule=BK[k],seen={};
+for(var i=0;i<x[k].length;i++){var r=x[k][i];if(!isObj(r))return{err:"The “"+k+"” section has a damaged record."};
+if(k!=="events"){if(typeof r.id!=="string"||!r.id)return{err:"A record in “"+k+"” has no ID, so this backup can’t be trusted."};if(seen[r.id])return{err:"The “"+k+"” section has duplicate records."};seen[r.id]=1}
+if(rule){var v=r[rule[0]];if(rule[1]==="s"?typeof v!=="string":(typeof v!=="number"||!isFinite(v)))return{err:"A record in “"+k+"” is missing its "+rule[0]+"."}}
+if(k==="tasks"&&r.due!=null&&typeof r.due!=="string")return{err:"A task has a damaged due date."};
+if(k==="txs"&&(typeof r.date!=="string"||(r.type!=="inc"&&r.type!=="exp")))return{err:"A money entry is missing its date or type."};
+if(k==="pays"&&r.rec!==undefined&&(typeof r.rec!=="number"||!isFinite(r.rec)))return{err:"An invoice has a damaged amount received."};
+if((k==="pots"||k==="pays")&&r.hist!==undefined&&(!Array.isArray(r.hist)||r.hist.some(function(q){return !isObj(q)||typeof q.a!=="number"||!isFinite(q.a)})))return{err:"A saved amount history in “"+k+"” is damaged."};
+if(k==="goals"&&(["year","month","day"].indexOf(r.type)<0||(r.ms!==undefined&&(!Array.isArray(r.ms)||r.ms.some(function(m){return !isObj(m)||typeof m.t!=="string"})))))return{err:"A goal is damaged or has an unknown type."}}
+out[k]=x[k]}
+if(x.day!==undefined&&!isObj(x.day))return{err:"The daily notes section is damaged."};
+out.day=x.day||{};if(typeof x.hrs==="number"&&x.hrs>=1&&x.hrs<=16)out.hrs=x.hrs;if(typeof x.wbud==="number"&&isFinite(x.wbud)&&x.wbud>0)out.wbud=x.wbud;if(x.sample)out.sample=true;if(x.smDone)out.smDone=1;if(typeof x.lastBackup==="number")out.lastBackup=x.lastBackup;
+return{data:out,meta:meta}}
+const views={today:vToday,tasks:vTasks,work:vWork,money:vMoney,goals:vGoals,focus:vFocus,dump:vDump,reset:vReset};
+function render(){LASTD=dk();LASTR=Date.now();var fb=document.querySelector(".fab");if(fb)fb.classList.remove("hide");$("#main").innerHTML=views[V]();
+$("#nav").innerHTML=`<div class="brand">DAY ONE</div>`+NAV.map(n=>`<button data-a="nav" data-v="${n[0]}" class="${V===n[0]?"on":""} ${["goals","focus","dump","reset"].includes(n[0])?"dm":""}">${n[1]}</button>`).join("")+SOON.map(s=>`<button class="dm soon" data-a="soon" aria-disabled="true">${s} <small>soon</small></button>`).join("")+`<button class="mo ${["goals","focus","dump","reset"].includes(V)?"on":""}" data-a="more">More</button>`;
+if(V==="tasks")drawTasks();if(V==="dump")drawDump();if(V==="work"&&!WS.c)drawWork()}
+function openM(h){$("#sheet").innerHTML=h;$("#modal").classList.add("open");kbFit()}
+function closeM(){$("#modal").classList.remove("open");kbFit()}
+function kbFit(){var m=$("#modal"),v=window.visualViewport;if(!m)return;if(!v||!m.classList.contains("open")){m.style.top="";m.style.bottom="";return}var off=Math.max(0,Math.round(window.innerHeight-v.height-v.offsetTop));if(off>40){m.style.top=Math.round(v.offsetTop)+"px";m.style.bottom=off+"px"}else{m.style.top="";m.style.bottom=""}}
+if(window.visualViewport){visualViewport.addEventListener("resize",kbFit);visualViewport.addEventListener("scroll",kbFit)}
+document.addEventListener("focusin",function(e){if(e.target.closest&&e.target.closest("#sheet")){setTimeout(function(){try{e.target.scrollIntoView({block:"nearest"})}catch(x){}},350)}});
+function maybeRefresh(){try{if(document.hidden)return;var ae=document.activeElement,typing=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);if(typing||$("#modal").classList.contains("open"))return;if(dk()!==LASTD||(V==="today"&&Date.now()-LASTR>600000))render()}catch(e){}}
+document.addEventListener("visibilitychange",maybeRefresh);window.addEventListener("pageshow",maybeRefresh);window.addEventListener("focus",maybeRefresh);
+(function(){var last=0;window.addEventListener("scroll",function(){var fb=document.querySelector(".fab");if(!fb)return;var y=window.scrollY||0,end=y+window.innerHeight>=document.documentElement.scrollHeight-4;if(y>last+8&&y>80&&!end)fb.classList.add("hide");else if(y<last-8||y<80||end)fb.classList.remove("hide");last=y},{passive:true})})();
+
+function taskForm(t){t=t||{};return `<h3>${t.id?"Edit task":"New task"}</h3><form data-f="task" data-id="${t.id||""}" style="margin-top:14px"><label>Title</label><input type="text" name="title" required value="${esc(t.title)}" autofocus>
+<label>Notes</label><textarea name="notes" rows="2">${esc(t.notes)}</textarea><label>Due date</label><input type="date" name="due" value="${t.due||""}">
+<label>Priority</label><select name="pri">${["low","med","high"].map(p=>`<option value="${p}" ${(t.pri||"med")===p?"selected":""}>${p==="med"?"Medium":p[0].toUpperCase()+p.slice(1)}</option>`).join("")}</select>
+<label>Category</label><input type="text" name="cat" value="${esc(t.cat)}"><label>Estimated minutes</label><input type="number" name="est" min="0" value="${t.est||""}"><label>Pending?</label><select name="pend"><option value="">Not pending</option>${Object.keys(PL).map(k=>`<option value="${k}" ${t.pend===k?"selected":""}>${PL[k]}</option>`).join("")}</select><label>Pending note (who, why, when)</label><input type="text" name="pnote" value="${esc(t.pnote)}">
+<label>Goal</label><select name="goal"><option value="">No goal</option>${S.goals.filter(g=>g.type!=="day"&&(!g.done||t.goal===g.id)).map(g=>`<option value="${g.id}" ${t.goal===g.id?"selected":""}>${esc(g.title)}</option>`).join("")}</select><label>Client</label><select name="client"><option value="">No client</option>${S.clients.filter(c=>!c.arch).map(c=>`<option value="${c.id}" ${t.client===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select><div class="acts"><button class="btn" type="submit">Save</button><button class="btn g" type="button" data-a="close">Cancel</button>${t.id?`<button class="btn d" type="button" data-a="del" data-id="${t.id}">Delete</button>`:""}</div></form>
+${t.id&&!t.done?`<div class="acts" style="margin-top:14px">${t.day!==dk()?`<button class="sb" data-a="plan" data-id="${t.id}" data-c="1">Plan for today</button>`:""}<button class="sb" data-a="tmr" data-id="${t.id}" data-c="1">Move to tomorrow</button>${t.day?`<button class="sb" data-a="let" data-id="${t.id}" data-c="1">Take off Today</button>`:""}</div>`:""}`}
+function openQA(type){openM(`<h3>Quick add</h3><div class="chips"><button class="chip ${type==="task"?"on":""}" data-a="qa" data-t="task">Task</button><button class="chip ${type==="note"?"on":""}" data-a="qa" data-t="note">Note</button></div>`+(type==="task"?`<form data-f="qtask"><input type="text" name="title" required placeholder="What needs doing?" autofocus><label><input type="checkbox" name="today"> Add to Today</label><div class="acts"><button class="btn" type="submit">Add</button><button class="btn g" type="button" data-a="close">Cancel</button></div></form>`:`<form data-f="qnote"><textarea name="text" rows="3" required placeholder="Capture a thought" autofocus></textarea><div class="acts"><button class="btn" type="submit">Save</button><button class="btn g" type="button" data-a="close">Cancel</button></div></form>`)+`<p class="mu sm">Events, expenses and goals aren’t built yet.</p>`)}
+function openPick(l){const c=S.tasks.filter(t=>!t.done&&t.day!==dk());openM(`<h3>Add to ${l==="must"?"Must do":l==="should"?"Should do":"Bonus"}</h3><form data-f="newlane" data-l="${l}"><input type="text" name="title" required placeholder="New task" style="margin-top:12px"><button class="btn" type="submit">Add</button></form>${c.length?`<p class="mu sm" style="margin-top:16px">Or pull one in:</p>`+c.map(t=>`<div class="row"><div class="tx">${esc(t.title)}</div><button class="sb" data-a="plan" data-id="${t.id}" data-l="${l}" data-c="1">Add</button></div>`).join(""):""}<div class="acts"><button class="btn g" data-a="close">Close</button></div>`)}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id,d=b.dataset;
+if(a==="nav"){e.preventDefault();V=d.v;closeM();render();scrollTo(0,0)}
+else if(a==="more")openM(`<h3>More</h3><button class="mrow" data-a="qa" data-t="task">+ Quick add</button><button class="mrow" data-a="nav" data-v="goals">Goals</button><button class="mrow" data-a="nav" data-v="focus">Focus</button><button class="mrow" data-a="nav" data-v="dump">Brain Dump</button><button class="mrow" data-a="nav" data-v="reset">Reset</button><button class="mrow" data-a="app">Appearance</button>${SOON.map(s=>`<div class="mrow mu" style="cursor:default">${s} · coming soon</div>`).join("")}<div class="acts"><button class="btn g" data-a="close">Close</button></div>`)
+else if(a==="tog"){const t=find(id);t.done=!t.done;if(t.done)t.wip=false;t.doneAt=t.done?Date.now():null;save();render()}
+else if(a==="edit")openM(taskForm(find(id)));
+else if(a==="close")closeM();
+else if(a==="qa")openQA(d.t);
+else if(a==="pick")openPick(d.l);
+else if(a==="plan"){plan(id,d.l||null);if(d.c)closeM()}
+else if(a==="tmr"){plan(id,null,addDays(1));if(d.c)closeM()}
+else if(a==="let"){const t=find(id);t.day=null;t.lane=null;save();render();if(d.c)closeM()}
+else if(a==="del"){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Tap again to delete";return}S.tasks=S.tasks.filter(t=>t.id!==id);save();closeM();render()}
+else if(a==="filt"){TV.f=d.f;render()}
+else if(a==="fm"){abandonFocus();F.mode=d.m;F.len=F.left=({focus:25,short:5,long:15}[d.m])*60;F.run=false;focusSave();render()}
+else if(a==="fc"){const m=parseInt($("#cm").value);if(m>0&&m<=180){abandonFocus();F.mode="focus";F.len=F.left=m*60;F.run=false;focusSave();render()}}
+else if(a==="fs"){if(F.away){F.away=null;F.left=F.len}if(F.run){F.left=Math.max(0,Math.round((F.end-Date.now())/1000));F.run=false}else{F.end=Date.now()+F.left*1000;F.run=true}focusSave();render()}
+else if(a==="fr"){abandonFocus();F.run=false;F.left=F.len;focusSave();render()}
+else if(a==="fdone"){const t=find(F.task);if(t){t.done=true;t.doneAt=Date.now();save()}closeM();render()}
+else if(a==="fmore"){closeM();F.left=F.len=1500;F.mode="focus";F.end=Date.now()+F.left*1000;F.run=true;focusSave();render()}
+else if(a==="fbrk"){closeM();F.mode="short";F.left=F.len=300;F.end=Date.now()+300000;F.run=true;focusSave();render()}
+else if(a==="dadd"){const v=$("#bd").value.trim();if(v){S.notes.unshift({id:uid(),text:v,pin:false,at:Date.now()});save();render()}}
+else if(a==="dp"){const n=S.notes.find(n=>n.id===id);n.pin=!n.pin;save();drawDump()}
+else if(a==="dd")delU("notes",id,"Note",drawDump)
+else if(a==="d2t"){const n=S.notes.find(n=>n.id===id);S.tasks.unshift({id:uid(),title:n.text.slice(0,120),notes:n.text.length>120?n.text:"",pri:"med"});S.notes=S.notes.filter(x=>x.id!==id);save();drawDump()}
+else if(a==="rs"){R.m=d.m||null;render()}
+else if(a==="rc"){const k=R.m+d.i;R.c[k]=!R.c[k];render()}
+else if(a==="rn"){plan(id,"must");R={m:null,c:{}};V="today";render()}
+else if(a==="fresh")openSample()
+else if(a==="bk")openBackup()
+else if(a==="sck")openStorage()
+else if(a==="app")openTheme()
+else if(a==="theme"){setTheme(d.t);openTheme()}
+else if(a==="sdcopy"){var tx=$("#sdt");if(tx){tx.focus();tx.select();try{navigator.clipboard.writeText(tx.value).then(function(){toast("Copied")},function(){toast("Press and hold the text to copy it")})}catch(e){toast("Press and hold the text to copy it")}}}
+else if(a==="wopen"){WS.c=id;WS.tab=d.t||"overview";render();scrollTo(0,0)}
+else if(a==="wback"){WS.c=null;render()}
+else if(a==="wtab"){WS.tab=d.t;render()}
+else if(a==="cnew"||a==="cedit")openM(clientForm(a==="cedit"?S.clients.find(c=>c.id===id):null))
+else if(a==="carch"){const c=S.clients.find(c=>c.id===id);c.arch=!c.arch;save();WS.c=null;render()}
+else if(a==="wf"){WS.f=d.f;render()}
+else if(a==="fut"){const f=S.fups.find(f=>f.id===id);f.done=!f.done;save();render()}
+else if(a==="fud")delU("fups",id,"Follow-up")
+else if(a==="pm"){const p=S.pays.find(p=>p.id===id);pay(p,p.exp-(p.rec||0));save();render()}
+else if(a==="pd")delU("pays",id,"Payment")
+else if(a==="cnd")delU("cnotes",id,"Note")
+else if(a==="lkd")delU("links",id,"Link")
+else if(a==="tst"){const t=find(id);if(t.done){t.done=false;t.wip=false}else if(t.wip){t.wip=false;t.done=true;t.doneAt=Date.now();act(t.client,"Completed: "+t.title)}else t.wip=true;save();render()}
+else if(a==="pret"){const c=S.clients.find(c=>c.id===WS.c),n=new Date(),nm=n.toLocaleDateString(undefined,{month:"long",year:"numeric"}),note="Retainer "+nm;if(c&&c.fee&&!S.pays.some(p=>p.client===c.id&&p.note===note)){S.pays.push({id:uid(),client:c.id,exp:c.fee,rec:0,due:dk(new Date(n.getFullYear(),n.getMonth()+1,0)),note});act(c.id,"Retainer logged: "+nm)}save();render()}
+else if(a==="res"){const t=find(id);t.pend=null;t.pnote="";save();render()}
+else if(a==="park"){const t=find(id);t.pend="postponed";t.day=null;t.lane=null;save();render()}
+else if(a==="bcopy"){const ta=$("#bkt"),done=()=>{if($("#bst")){S.lastBackup=Date.now();save()}b.textContent="Copied. Paste it somewhere safe"},man=()=>{ta.select();b.textContent="Press and hold, then Copy"};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,man)}else man()}
+else if(a==="bdone"){S.lastBackup=Date.now();save();b.textContent="Noted"}
+else if(a==="inew")openM(invForm(d.c))
+else if(a==="ppay"){const p=S.pays.find(x=>x.id===id);openM('<h3>Record a payment</h3><form data-f="ppay" data-id="'+id+'" style="margin-top:12px"><label>Amount received (KES)</label><input type="number" name="amt" min="1" required autofocus value="'+(p.exp-(p.rec||0))+'"><div class="acts"><button class="btn" type="submit">Save</button><button class="btn g" type="button" data-a="close">Cancel</button></div></form>')}
+else if(a==="isent"){const p=S.pays.find(x=>x.id===id);p.sent=dk();act(p.client,"Invoice sent: "+(p.note||kes(p.exp)));save();render()}
+else if(a==="chase"){const p=S.pays.find(x=>x.id===id);S.fups.push({id:uid(),client:p.client,who:cn(p.client),text:"Chase payment: "+(p.note||kes(p.exp)),date:addDays(3)});p.chased=true;act(p.client,"Follow-up set to chase payment");save();render()}
+else if(a==="nmore"){NAM.more=!NAM.more;render()}
+else if(a==="nsoon"){NAM.soon=!NAM.soon;render()}
+else if(a==="tcl"){V="work";WS.c=id;WS.tab=d.t||"overview";render();scrollTo(0,0)}
+else if(a==="nao"){NA.open=true;NA.i=0;render()}
+else if(a==="nax"){NA.open=false;NA.i=0;render()}
+else if(a==="nan"){NA.i++;render()}
+else if(a==="nas"){const t=find(id);if(!t)return;F.task=id;if(!F.run&&!F.away&&F.left===F.len){if(F.mode!=="focus"){F.mode="focus";F.len=F.left=1500}F.end=Date.now()+F.left*1000;F.run=true}NA.open=false;NA.i=0;focusSave();V="focus";render();scrollTo(0,0)}
+else if(a==="cdn"){WS.dn=!WS.dn;render()}
+else if(a==="bgo"){V="money";MO.t="personal";render();scrollTo(0,0)}
+else if(a==="mgo"){V="money";MO.t="invoices";render();scrollTo(0,0)}
+else if(a==="mt"){MO.t=d.t;render()}
+else if(a==="mm"){MO.m=shiftM(MO.m,parseInt(d.n));render()}
+else if(a==="txd")delU("txs",id,"Entry")
+else if(a==="potnew")openM(potForm())
+else if(a==="potedit")openM(potForm(S.pots.find(x=>x.id===id)))
+else if(a==="potin"||a==="potout")openM(movForm(id,a==="potin"?"in":"out"))
+else if(a==="potdel"){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Tap again to delete";return}S.pots=S.pots.filter(x=>x.id!==id);save();render()}
+else if(a==="gf"){GS.f=d.f;render()}
+else if(a==="gnew")openM(goalForm(null,GS.f))
+else if(a==="gedit")openM(goalForm(S.goals.find(x=>x.id===id)))
+else if(a==="gopen"||a==="ggo"){GS.id=id;V="goals";render();scrollTo(0,0)}
+else if(a==="gback"){GS.id=null;render()}
+else if(a==="gtog"){const g=S.goals.find(x=>x.id===id);g.log=g.log||{};if(g.log[dk()])delete g.log[dk()];else g.log[dk()]=true;save();render()}
+else if(a==="gdone"){const g=S.goals.find(x=>x.id===id);g.done=!g.done;save();render()}
+else if(a==="gm"){const g=S.goals.find(x=>x.id===id),m=g.ms.find(x=>x.id===d.m);m.done=!m.done;save();render()}
+else if(a==="gmd")delMs(id,d.m)
+else if(a==="gdel"){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Tap again to delete";return}S.goals=S.goals.filter(x=>x.id!==id);S.goals.forEach(x=>{if(x.parent===id)x.parent=null});S.tasks.forEach(t=>{if(t.goal===id)t.goal=null});GS.id=null;save();render()}
+else if(a==="tact"){const f=TFN;hideT();if(f)f()}
+else if(a==="tx")hideT()
+else if(a==="bdl"){dlFile(bkText(true),"dayone-backup-"+dk()+".json",0,function(r){const e=$("#bst");if(!e)return;e.textContent=r==="saved"?"Backup file saved as dayone-backup-"+dk()+".json. Now press I saved it.":r==="declined"?"The file wasn\u2019t saved. Try again, or use Copy backup text.":r==="share"?"Choose Save to Files in the share sheet. Then press I saved it.":r==="link"?"Your browser was asked to save dayone-backup-"+dk()+".json, but it can\u2019t confirm that it worked. Look in Downloads or Files. If it isn\u2019t there, use Copy backup text instead.":"This browser blocked the download. Use Copy backup text instead."})}
+else if(a==="rchk"){const t=$("#rbt").value.trim();if(!t){$("#rer").textContent="Choose a file or paste backup text first.";return}const r=vbk(t);if(r.err){$("#rer").textContent=r.err;return}RP=r.data;openRestore(r)}
+else if(a==="rgo"){if(!RP)return;const prevJ=JSON.stringify(S),prev=S;S=RP;RP=null;S.focus=focusSnap();if(!save()){S=prev;closeM();render();return}closeM();render();toast("Backup restored",{act:"Undo restore",ms:15000,fn:function(){try{S=JSON.parse(prevJ);norm();S.focus=focusSnap();save();render()}catch(e){}}})}
+else if(a==="rdl"){dlFile(bkText(true),"dayone-before-restore-"+dk()+".json",0,function(r){const e=$("#rst");if(!e)return;e.textContent=r==="saved"?"Saved. Check your Downloads or Files before replacing.":r==="declined"?"The file wasn\u2019t saved. Use Copy backup text first.":r==="share"?"Choose Save to Files in the share sheet.":r==="link"?"Your browser was asked to save the file but can\u2019t confirm it. Check Downloads or Files before replacing, or use Copy backup text first.":"This browser blocked the download. Cancel and use Copy backup text first."})}
+else if(a==="unr")openM('<h3>Unreadable saved data</h3><p class="mu sm">This is the copy DAY ONE could not read. It is kept on this device. Copy or download it in case it can be repaired.</p><textarea id="bkt" rows="6" readonly aria-label="Unreadable data">'+esc(LOADERR)+'</textarea><div class="acts"><button class="btn" data-a="bcopy">Copy</button><button class="btn g" data-a="udl">Download</button><button class="btn g" data-a="close">Close</button></div>')
+else if(a==="udl")dlFile(LOADERR,"dayone-unreadable-"+dk()+".txt","text/plain",function(){})
+else if(a==="sgo"){const rt=S.tasks.filter(t=>t.sm),rn=S.notes.filter(n=>n.sm),was=S.sample;S.tasks=S.tasks.filter(t=>!t.sm);S.notes=S.notes.filter(n=>!n.sm);S.sample=false;closeM();const back=function(){S.tasks=S.tasks.concat(rt);S.notes=S.notes.concat(rn);S.sample=was};if(save()){render();toast("Removed "+(rt.length+rn.length)+" sample items",{act:"Undo",ms:12000,fn:function(){back();save();render()}})}else{back();render()}}
+else if(a==="aws")awayAns(true)
+else if(a==="awn")awayAns(false)
+else if(a==="iap"){S.items.find(i=>i.id===id).status="approved";save();render()}
+else if(a==="ich")openM('<h3>Request changes</h3><form data-f="ichg" data-id="'+id+'" style="margin-top:12px"><label>What should change?</label><textarea name="note" rows="3" required autofocus></textarea><div class="acts"><button class="btn" type="submit">Send request</button><button class="btn g" type="button" data-a="close">Cancel</button></div></form>')
+else if(a==="idl"){S.items=S.items.filter(i=>i.id!==id);save();render()}
+else if(a==="mdl"){S.msgs=S.msgs.filter(m=>m.id!==id);save();render()}
+});
+document.addEventListener("submit",e=>{e.preventDefault();const f=e.target,k=f.dataset.f,v=Object.fromEntries(new FormData(f));
+if(k==="task"){const o={title:v.title.trim(),notes:v.notes,due:v.due||null,pri:v.pri,cat:v.cat.trim(),est:parseInt(v.est)||null,client:v.client||null,pend:v.pend||null,pnote:(v.pnote||"").trim(),goal:v.goal||null};if(!o.title)return;const t=find(f.dataset.id);if(t){Object.assign(t,o);delete t.sm}else S.tasks.unshift({id:uid(),...o})}
+else if(k==="qtask"){const t={id:uid(),title:v.title.trim(),pri:"med"};if(!t.title)return;S.tasks.unshift(t);if(v.today){t.day=dk();t.lane=autolane(dk(),t.id)}}
+else if(k==="qnote"){if(!v.text.trim())return;S.notes.unshift({id:uid(),text:v.text.trim(),pin:false,at:Date.now()})}
+else if(k==="newlane"){const t={id:uid(),title:v.title.trim(),pri:"med",day:dk(),lane:f.dataset.l};if(!t.title)return;S.tasks.unshift(t)}
+else if(k==="client"){const o={name:v.name.trim(),contact:v.contact,phone:v.phone,email:v.email,fee:parseFloat(v.fee)||0,start:v.start,proj:v.proj,deadline:v.deadline,status:v.status,site:v.site,notes:v.notes};if(!o.name)return;const c=S.clients.find(c=>c.id===f.dataset.id);if(c)Object.assign(c,o);else{const n={id:uid(),...o};S.clients.unshift(n);WS.c=n.id;WS.tab="overview";WS.f=o.status}}
+else if(k==="ctask"){const t=v.title.trim();if(!t)return;S.tasks.unshift({id:uid(),title:t,due:v.due||null,pri:v.pri||"med",cat:v.cat||"",client:WS.c});act(WS.c,"Task added: "+t)}
+else if(k==="cfu"){if(!v.text.trim())return;S.fups.push({id:uid(),client:WS.c,who:(v.who||"").trim(),text:v.text.trim(),date:v.date||null});act(WS.c,"Follow-up added")}
+else if(k==="cpay"){S.pays.push({id:uid(),client:WS.c,exp:parseFloat(v.exp)||0,rec:0,due:v.due||null,note:v.note});act(WS.c,"Payment added")}
+else if(k==="cnote"){if(!v.text.trim())return;S.cnotes.unshift({id:uid(),client:WS.c,kind:v.kind,text:v.text.trim(),at:Date.now()});act(WS.c,(KN[v.kind]||"Note")+" added")}
+else if(k==="clink"){let u=v.url.trim();if(!u.toLowerCase().startsWith("http"))u="https://"+u;try{new URL(u)}catch(x){return}S.links.push({id:uid(),client:WS.c,label:v.label.trim()||u,url:u})}
+else if(k==="inv"){const o={id:uid(),client:v.client,exp:parseFloat(v.exp)||0,rec:0,due:v.due||null,sendBy:v.send||null,note:(v.note||"").trim()};if(!o.client||!o.exp)return;S.pays.push(o);act(o.client,"Invoice added: "+(o.note||kes(o.exp)))}
+else if(k==="ppay"){const p=S.pays.find(x=>x.id===f.dataset.id);if(!p)return;pay(p,parseFloat(v.amt)||0)}
+else if(k==="tx"){const a=parseFloat(v.amt);if(!a||a<=0)return;S.txs.unshift({id:uid(),type:v.type,amt:a,cat:v.cat,date:v.date||dk(),note:(v.note||"").trim()})}
+else if(k==="pot"){const o={name:v.name.trim(),target:parseFloat(v.target)||0,date:v.date||null};if(!o.name||!o.target)return;const q=S.pots.find(x=>x.id===f.dataset.id);if(q)Object.assign(q,o);else{const n={id:uid(),...o,hist:[]},s=parseFloat(v.start);if(s>0)n.hist.push({d:dk(),a:s,note:"Starting balance"});S.pots.unshift(n)}}
+else if(k==="mov"){const q=S.pots.find(x=>x.id===f.dataset.id);let a=parseFloat(v.amt);if(!q||!(a>0))return;if(f.dataset.m==="out"){if(a>saved(q)){const er=f.querySelector(".er");if(er)er.textContent="You only have "+kes(saved(q))+" in this pot.";return}a=-a}q.hist.push({d:dk(),a:a,note:(v.note||"").trim()})}
+else if(k==="goal"){const o={title:v.title.trim(),why:v.why||"",due:v.due||null,parent:v.parent||null};if(!o.title)return;const g=S.goals.find(x=>x.id===f.dataset.id);if(g)Object.assign(g,o);else{const n={id:uid(),type:f.dataset.t,ms:[],log:{},notes:"",...o};S.goals.unshift(n);GS.f=n.type}}
+else if(k==="gms"){const g=S.goals.find(x=>x.id===GS.id);if(!g||!v.t.trim())return;(g.ms=g.ms||[]).push({id:uid(),t:v.t.trim(),done:false})}
+else if(k==="gtask"){const t=v.title.trim();if(!t)return;S.tasks.unshift({id:uid(),title:t,due:v.due||null,pri:"med",goal:GS.id})}
+else if(k==="citem"){if(!v.title.trim())return;S.items.unshift({id:uid(),client:WS.c,title:v.title.trim(),body:v.body.trim(),date:v.date||null,status:"draft",at:Date.now()});act(WS.c,"Content added: "+v.title.trim())}
+else if(k==="cmsg"){if(!v.text.trim())return;S.msgs.unshift({id:uid(),client:WS.c,from:v.from,text:v.text.trim(),at:Date.now()})}
+else if(k==="ichg"){const i=S.items.find(i=>i.id===f.dataset.id);if(!i)return;i.status="changes";i.note=v.note.trim();act(i.client,"Changes requested: "+i.title);S.msgs.unshift({id:uid(),client:WS.c,from:"Client",text:"Changes requested on “"+i.title+"”: "+i.note,at:Date.now()})}
+save();closeM();render()});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.f==="wbud"){if(t.validity&&t.validity.badInput){t.value=wbud()||"";toast("Enter an amount in KES, numbers only.");return}const raw=String(t.value).trim();if(raw===""||parseFloat(raw)===0){delete S.wbud;save();render();toast("Weekly budget turned off");return}const v=parseFloat(raw);if(v>0&&isFinite(v)&&v<=1e9){S.wbud=Math.round(v);save();render()}else{t.value=wbud()||"";toast("Enter an amount in KES, or leave it empty to turn the budget off.")}return}if(t.dataset.f==="hrs"){const v=parseFloat(t.value);if(v>=1&&v<=16){S.hrs=Math.round(v*2)/2;save();render()}else{t.value=hrs();toast("Choose between 1 and 16 hours.")}return}if(t.dataset.f==="day"){const k=dk();S.day[k]=S.day[k]||{};S.day[k][t.dataset.k]=t.value;save()}if(t.dataset.f==="ftask"){F.task=t.value;focusSave()}if(t.id==="bkf")readBk(t);if(t.dataset.f==="gnote"){const g=S.goals.find(x=>x.id===t.dataset.id);if(g){g.notes=t.value;save()}}if(t.dataset.f==="istat"){const i=S.items.find(x=>x.id===t.dataset.id);if(!i)return;if(t.value==="changes"){render();openM(chgForm(i.id))}else{i.status=t.value;i.note="";act(i.client,i.title+": "+IS[t.value]);save();render()}}});
+document.addEventListener("input",e=>{if(e.target.id==="tq"){TV.q=e.target.value;drawTasks()}if(e.target.id==="dq"){DQ=e.target.value;drawDump()}if(e.target.id==="wq"){WS.q=e.target.value;drawWork()}});
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+setInterval(()=>{if(!F.run)return;F.left=Math.max(0,Math.round((F.end-Date.now())/1000));document.querySelectorAll(".tmv").forEach(n=>n.textContent=fmt(F.left));
+if(F.left<=0){F.run=false;const wasFocus=F.mode==="focus";
+if(wasFocus&&Date.now()-F.end>5000){F.away={mode:F.mode,len:F.len,end:F.end,task:F.task};F.left=F.len;render();openAway();return}
+if(wasFocus){S.sessions.push({id:uid(),date:dk(),mins:F.len/60,task:F.task})}F.left=F.len;focusSave();
+const t=find(F.task);openM(wasFocus?`<h3>Session complete</h3><p class="mu">Nice work. What next?</p><div class="acts">${t&&!t.done?`<button class="btn" data-a="fdone">Mark “${esc(t.title)}” done</button>`:""}<button class="btn g" data-a="fmore">Another session</button><button class="btn g" data-a="fbrk">Take a break</button></div>`:`<h3>Break’s over</h3><div class="acts"><button class="btn" data-a="fmore">Start focusing</button><button class="btn g" data-a="close">Not yet</button></div>`);render()}},300);
+render();if(F.away)openAway();
+</script><script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}</script></body></html>
